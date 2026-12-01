@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 490" role="img" aria-label="Ch16 静态图注意力（GAT）vs 动态图注意力（GATv2）与三维 SE(3) 几何等变消息传递">
+<defs>
+<marker id="arrN" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1a2b4c"/></marker>
+<marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#26538d"/></marker>
+<marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1e6f50"/></marker>
+<marker id="arrO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#c25915"/></marker>
+<marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#6a2c91"/></marker>
+<marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#a82e2e"/></marker>
+<marker id="inhR" markerWidth="8" markerHeight="10" refX="4" refY="5" orient="auto"><line x1="4" y1="1" x2="4" y2="9" stroke="#a82e2e" stroke-width="2.4"/></marker>
+</defs>
+<rect x="0" y="0" width="1040" height="490" rx="12" fill="#ffffff" stroke="#ccd6e4" stroke-width="1.5"/>
+<rect x="0" y="0" width="1040" height="46" rx="12" fill="#1a2b4c"/>
+<rect x="0" y="24" width="1040" height="22" fill="#1a2b4c"/>
+<text x="24" y="29" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#ffffff">Ch16 静态图注意力（GAT）vs 动态图注意力（GATv2）与三维 SE(3) 几何等变消息传递</text>
+<text x="1018" y="29" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#d0ddf0">各向异性边权重与三维几何对称</text>
+<rect x="20" y="60" width="505" height="390" rx="8" fill="#f5f8fc" stroke="#c5d3e6" stroke-width="1.3"/>
+<text x="34" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 A：为何 GATv2 交换线性投影与 LeakyReLU 顺序能消除静态排序退化</text>
+<rect x="42" y="106" width="222" height="152" rx="8" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="153.0" y="127.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">原始 GAT（静态注意力瓶颈）</text>
+<text x="153.0" y="143.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">e_ij = a⊤ LeakyReLU( W h_i ∥ W h_j )</text>
+<text x="153.0" y="158.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">= LeakyReLU( a_l⊤ W h_i + a_r⊤ W h_j )</text>
+<text x="153.0" y="173.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">缺陷：无论查询节点 i 是谁，它对</text>
+<text x="153.0" y="188.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">所有邻居 j 的注意力打分高低排序</text>
+<text x="153.0" y="203.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">恒定相同（退化为全局静态关注）</text>
+<rect x="282" y="106" width="224" height="152" rx="8" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="394.0" y="127.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">改进 GATv2（真正动态注意力）</text>
+<text x="394.0" y="143.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">e_ij = a⊤ LeakyReLU( W [h_i ∥ h_j] )</text>
+<text x="394.0" y="158.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">先将 h_i 与 h_j 联合线性组合，再过</text>
+<text x="394.0" y="173.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">非线性激活，最后与向量 a 内积</text>
+<text x="394.0" y="188.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">优势：不同查询残基 i 可聚焦完全</text>
+<text x="394.0" y="203.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">不同的关键催化或变构接触邻居 j</text>
+<rect x="42" y="278" width="464" height="148" rx="8" fill="#ffffff" stroke="#26538d" stroke-width="1.4"/>
+<text x="274.0" y="299.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">多头图注意力邻域稀疏软选择更新方程</text>
+<text x="274.0" y="315.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">α_ij^(k) = exp(e_ij^(k)) / ∑_{u ∈ N(i)∪{i}} exp(e_iu^(k))    （仅在真实图拓扑边集上归一化）</text>
+<text x="274.0" y="330.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">h_i&#x27; = ∥_{k=1..K} σ( ∑_{j ∈ N(i)∪{i}} α_ij^(k) W^(k) h_j )    （中间层多头拼接，末层多头平均）</text>
+<text x="274.0" y="345.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">相比 GCN 的固定度权 1/√(d_i d_j)，GAT 允许模型自动屏蔽接触图中的假阳性噪声边</text>
+<rect x="542" y="60" width="478" height="390" rx="8" fill="#f9f7f2" stroke="#dcd2be" stroke-width="1.3"/>
+<text x="556" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 B：三维分子/蛋白质图上的 E(n) / SE(3) 等变消息传递（EGNN）</text>
+<circle cx="650.0" cy="210.0" r="22" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="650.0" y="213.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">i</text>
+<circle cx="855.0" cy="165.0" r="22" fill="#fef3e6" stroke="#c25915" stroke-width="1.4"/>
+<text x="855.0" y="168.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">j</text>
+<circle cx="815.0" cy="295.0" r="22" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="815.0" y="298.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">k</text>
+<line x1="672.0" y1="205.0" x2="833.0" y2="170.0" stroke="#26538d" stroke-width="2.2"/>
+<line x1="668.0" y1="222.0" x2="795.0" y2="285.0" stroke="#1e6f50" stroke-width="2.2"/>
+<line x1="848.0" y1="186.0" x2="822.0" y2="274.0" stroke="#8fa8cb" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="750" y="172" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10" font-weight="700" fill="#26538d">不变标量距离 ‖x_i − x_j‖²</text>
+<path d="M650 210 L715 196" fill="none" stroke="#a82e2e" stroke-width="2.4" marker-end="url(#arrR)"/>
+<text x="712" y="222" text-anchor="start" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="700" fill="#a82e2e">等变相对位移矢量 (x_i − x_j)</text>
+<rect x="566" y="336" width="430" height="92" rx="8" fill="#ffffff" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="781.0" y="357.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">几何对称性铁律：整体刚体旋转 R 与平移 t 不改变物理能量</text>
+<text x="781.0" y="373.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">标量节点特征不变：h_i&#x27; = φ_h(h_i, ∑ m_ij),  其中 m_ij = φ_e(h_i, h_j, ‖x_i − x_j‖²)</text>
+<text x="781.0" y="388.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">三维坐标更新等变：x_i&#x27; = x_i + ∑ (x_i − x_j) · φ_x(m_ij)  ⇒  Rx_i&#x27; + t 严格协变</text>
+<text x="520.0" y="478" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#546378">图 16.1 GATv2 动态边注意力与三维欧氏群等变图网络（蛋白质口袋与配体建模基石）</text>
+</svg>

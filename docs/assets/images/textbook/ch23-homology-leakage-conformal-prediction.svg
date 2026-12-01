@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 495" role="img" aria-label="Ch23 科学机器学习评测铁律：序列同源数据泄漏（Homology Leakage）阻断与保形预测">
+<defs>
+<marker id="arrN" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1a2b4c"/></marker>
+<marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#26538d"/></marker>
+<marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1e6f50"/></marker>
+<marker id="arrO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#c25915"/></marker>
+<marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#6a2c91"/></marker>
+<marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#a82e2e"/></marker>
+<marker id="inhR" markerWidth="8" markerHeight="10" refX="4" refY="5" orient="auto"><line x1="4" y1="1" x2="4" y2="9" stroke="#a82e2e" stroke-width="2.4"/></marker>
+</defs>
+<rect x="0" y="0" width="1040" height="495" rx="12" fill="#ffffff" stroke="#ccd6e4" stroke-width="1.5"/>
+<rect x="0" y="0" width="1040" height="46" rx="12" fill="#1a2b4c"/>
+<rect x="0" y="24" width="1040" height="22" fill="#1a2b4c"/>
+<text x="24" y="29" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#ffffff">Ch23 科学机器学习评测铁律：序列同源数据泄漏（Homology Leakage）阻断与保形预测</text>
+<text x="1018" y="29" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#d0ddf0">可信AI与湿实验闭环边界</text>
+<rect x="20" y="60" width="505" height="395" rx="8" fill="#f5f8fc" stroke="#c5d3e6" stroke-width="1.3"/>
+<text x="34" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 A：随机划分导致的旁系同源记忆虚高 vs 序列聚类留出（Cluster-Split CV）</text>
+<rect x="42" y="106" width="224" height="156" rx="8" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="154.0" y="127.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">错误示范：全库随机 8:2 切分</text>
+<text x="154.0" y="143.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">拟南芥 NLR 家族含数十个 &gt;70% 序列</text>
+<text x="154.0" y="158.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">一致性的串联重复旁系同源基因：</text>
+<text x="154.0" y="173.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">AT1G12210 分在训练集，近亲拷贝</text>
+<text x="154.0" y="188.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">AT1G12220 分在测试集 → 模型仅靠</text>
+<text x="154.0" y="203.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">序列死记硬背拿到虚假 AUC = 0.97</text>
+<rect x="282" y="106" width="222" height="156" rx="8" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="393.0" y="127.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">黄金标准：MMseqs2 &lt;30% 聚类划分</text>
+<text x="393.0" y="143.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">1. 先按序列一致性 ≤30%（或结构域超家族</text>
+<text x="393.0" y="158.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   /物种演化支）连边构成连通同源簇</text>
+<text x="393.0" y="173.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">2. 同一同源簇的所有蛋白强制整体进入</text>
+<text x="393.0" y="188.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   训练集或整体进入独立测试集</text>
+<text x="393.0" y="203.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">3. 真实跨家族泛化 PR-AUC 方为可信指标</text>
+<rect x="42" y="282" width="462" height="152" rx="8" fill="#ffffff" stroke="#26538d" stroke-width="1.4"/>
+<text x="273.0" y="303.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">四类高频科学数据泄漏自检清单</text>
+<text x="273.0" y="319.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">1. 预处理全局泄漏：在切分训练/测试集之前对全表做了标准化、缺失插补或差异基因筛选</text>
+<text x="273.0" y="334.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">2. 同源/基因家族泄漏：跨物种迁移测试集中混入了源域训练基因的直系同源物（Orthologs）</text>
+<text x="273.0" y="349.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">3. 时序未来穿越：在动态预测中使用全局归一化或双向 BiLSTM 读取了 t&#x27; &gt; t 的测量值</text>
+<text x="273.0" y="364.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">4. 批次混杂捷径：阳性样本测自批次 A、阴性测自批次 B，模型实际分类的是测序仪噪声</text>
+<rect x="542" y="60" width="478" height="395" rx="8" fill="#f9f7f2" stroke="#dcd2be" stroke-width="1.3"/>
+<text x="556" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 B：无分布假设的分裂保形预测（Split Conformal Prediction）有限样本覆盖保证</text>
+<rect x="566" y="106" width="430" height="128" rx="8" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="781.0" y="127.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">三步构造严格满足 P(y_test ∈ C(x_test)) ≥ 1 − α 的预测集合</text>
+<text x="781.0" y="143.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">1. 留出独立校准集 D_cal（n 个可交换样本），定义非符合性得分 s_i = 1 − f̂(x_i)_{y_i}</text>
+<text x="781.0" y="158.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">2. 计算有限样本修正分位数 q̂ = Quantile( {s₁,...,s_n},  ⌈(n+1)(1−α)⌉ / n )</text>
+<text x="781.0" y="173.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">3. 对新测试样本输出候选集 C(x_test) = { y : 1 − f̂(x_test)_y ≤ q̂ }</text>
+<path d="M781 236 V268" fill="none" stroke="#1e6f50" stroke-width="2.1" marker-end="url(#arrG)"/>
+<rect x="566" y="270" width="206" height="162" rx="8" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="669.0" y="291.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">高确定性样本 x_a</text>
+<text x="669.0" y="307.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">C(x_a) = { 必需基因 }</text>
+<text x="669.0" y="322.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">集合大小 |C| = 1（精确单选）</text>
+<text x="669.0" y="337.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">优先送入湿实验敲除/RNAi验证</text>
+<rect x="790" y="270" width="206" height="162" rx="8" fill="#fef3e6" stroke="#c25915" stroke-width="1.4"/>
+<text x="893.0" y="291.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">分布边界模糊样本 x_b</text>
+<text x="893.0" y="307.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">C(x_b) = { 必需, 非必需 }</text>
+<text x="893.0" y="322.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">集合大小 |C| = 2（主动弃权预警）</text>
+<text x="893.0" y="337.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">提示需补充结构或转录证据再决策</text>
+<text x="520.0" y="483" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#546378">图 23.1 阻断生物序列同源泄漏的聚类交叉验证与有限样本严格覆盖的保形预测框架</text>
+</svg>

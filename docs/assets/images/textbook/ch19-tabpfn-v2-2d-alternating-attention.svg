@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 535" role="img" aria-label="Ch19 TabPFN v1 到 v2 核心架构跃迁：二维单元格交替注意力、随机属性词元与防泄漏掩码">
+<defs>
+<marker id="arrN" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1a2b4c"/></marker>
+<marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#26538d"/></marker>
+<marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1e6f50"/></marker>
+<marker id="arrO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#c25915"/></marker>
+<marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#6a2c91"/></marker>
+<marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#a82e2e"/></marker>
+<marker id="inhR" markerWidth="8" markerHeight="10" refX="4" refY="5" orient="auto"><line x1="4" y1="1" x2="4" y2="9" stroke="#a82e2e" stroke-width="2.4"/></marker>
+</defs>
+<rect x="0" y="0" width="1040" height="535" rx="12" fill="#ffffff" stroke="#ccd6e4" stroke-width="1.5"/>
+<rect x="0" y="0" width="1040" height="46" rx="12" fill="#1a2b4c"/>
+<rect x="0" y="24" width="1040" height="22" fill="#1a2b4c"/>
+<text x="24" y="29" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#ffffff">Ch19 TabPFN v1 到 v2 核心架构跃迁：二维单元格交替注意力、随机属性词元与防泄漏掩码</text>
+<text x="1018" y="29" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#d0ddf0">Hollmann &amp; Hutter et al. (Nature 2025)</text>
+<rect x="18" y="58" width="312" height="435" rx="8" fill="#fbeeee" stroke="#e0b4b4" stroke-width="1.3"/>
+<text x="32" y="79" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 A：TabPFN v1 的单行词元压缩瓶颈</text>
+<rect x="42.0" y="108.0" width="264.0" height="26.0" rx="4" fill="#ffffff" stroke="#a82e2e" stroke-width="1.1"/>
+<text x="174" y="125" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="400" fill="#1a2b4c">训练样本行 1: 整行压成 1 个向量</text>
+<rect x="42.0" y="142.0" width="264.0" height="26.0" rx="4" fill="#ffffff" stroke="#a82e2e" stroke-width="1.1"/>
+<text x="174" y="159" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="400" fill="#1a2b4c">训练样本行 2: 整行压成 1 个向量</text>
+<rect x="42.0" y="176.0" width="264.0" height="26.0" rx="4" fill="#ffffff" stroke="#a82e2e" stroke-width="1.1"/>
+<text x="174" y="193" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="400" fill="#1a2b4c">训练样本行 3: 整行压成 1 个向量</text>
+<rect x="42.0" y="210.0" width="264.0" height="26.0" rx="4" fill="#fef3e6" stroke="#c25915" stroke-width="1.1"/>
+<text x="174" y="227" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="400" fill="#1a2b4c">测试样本行 1: [x_test, 零填充 y]</text>
+<rect x="42.0" y="244.0" width="264.0" height="26.0" rx="4" fill="#fef3e6" stroke="#c25915" stroke-width="1.1"/>
+<text x="174" y="261" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="400" fill="#1a2b4c">测试样本行 2: [x_test, 零填充 y]</text>
+<rect x="42" y="294" width="264" height="178" rx="8" fill="#ffffff" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="174.0" y="315.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">v1 架构局限（ICLR 2023）</text>
+<text x="174.0" y="331.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">1. 整行 p 个异质特征被单层线性投影</text>
+<text x="174.0" y="346.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   硬塞进单一词元向量，列间细粒度</text>
+<text x="174.0" y="361.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   非线性交互损失严重</text>
+<text x="174.0" y="376.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">2. 特征数上限紧（≤100列），缺失值与</text>
+<text x="174.0" y="391.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   高基数类别变量需外部预处理</text>
+<text x="174.0" y="406.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">3. 仅支持小规模分类（N ≤ 1,000）</text>
+<rect x="344" y="58" width="372" height="435" rx="8" fill="#f5f8fc" stroke="#c5d3e6" stroke-width="1.3"/>
+<text x="358" y="79" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 B：TabPFN v2 二维单元格网格与行列交替注意力</text>
+<text x="530" y="104" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" font-weight="700" fill="#1a2b4c">表格视为 2D 单元格张量 E ∈ ℝ^{(N_tr+N_te) × (p+1) × d}</text>
+<text x="416" y="116" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#26538d">特征 1</text>
+<text x="490" y="116" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#26538d">特征 2</text>
+<text x="564" y="116" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#26538d">特征 p</text>
+<text x="638" y="116" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#26538d">目标 y</text>
+<text x="374" y="138" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Tr1</text>
+<rect x="382.0" y="120.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="415" y="137" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(1, {1})</text>
+<rect x="456.0" y="120.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="489" y="137" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(1, {2})</text>
+<rect x="530.0" y="120.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="563" y="137" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(1, {3})</text>
+<rect x="604.0" y="120.0" width="66.0" height="26.0" rx="4" fill="#e8f5ee" stroke="#26538d" stroke-width="1.1"/>
+<text x="637" y="137" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">y_1</text>
+<text x="374" y="172" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Tr2</text>
+<rect x="382.0" y="154.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="415" y="171" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(2, {1})</text>
+<rect x="456.0" y="154.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="489" y="171" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(2, {2})</text>
+<rect x="530.0" y="154.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="563" y="171" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(2, {3})</text>
+<rect x="604.0" y="154.0" width="66.0" height="26.0" rx="4" fill="#e8f5ee" stroke="#26538d" stroke-width="1.1"/>
+<text x="637" y="171" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">y_2</text>
+<text x="374" y="206" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Tr3</text>
+<rect x="382.0" y="188.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="415" y="205" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(3, {1})</text>
+<rect x="456.0" y="188.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="489" y="205" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(3, {2})</text>
+<rect x="530.0" y="188.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="563" y="205" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(3, {3})</text>
+<rect x="604.0" y="188.0" width="66.0" height="26.0" rx="4" fill="#e8f5ee" stroke="#26538d" stroke-width="1.1"/>
+<text x="637" y="205" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">y_3</text>
+<text x="374" y="240" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Te1</text>
+<rect x="382.0" y="222.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="415" y="239" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(4, {1})</text>
+<rect x="456.0" y="222.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="489" y="239" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(4, {2})</text>
+<rect x="530.0" y="222.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="563" y="239" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(4, {3})</text>
+<rect x="604.0" y="222.0" width="66.0" height="26.0" rx="4" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.1"/>
+<text x="637" y="239" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.3" font-weight="400" fill="#a82e2e">? 待预测</text>
+<text x="374" y="274" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Te2</text>
+<rect x="382.0" y="256.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="415" y="273" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(5, {1})</text>
+<rect x="456.0" y="256.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="489" y="273" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(5, {2})</text>
+<rect x="530.0" y="256.0" width="66.0" height="26.0" rx="4" fill="#ecf1f8" stroke="#26538d" stroke-width="1.1"/>
+<text x="563" y="273" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.3" font-weight="400" fill="#1a2b4c">c_(5, {3})</text>
+<rect x="604.0" y="256.0" width="66.0" height="26.0" rx="4" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.1"/>
+<text x="637" y="273" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.3" font-weight="400" fill="#a82e2e">? 待预测</text>
+<path d="M392 302 H662" fill="none" stroke="#6a2c91" stroke-width="2.2" marker-end="url(#arrP)"/>
+<text x="530" y="318" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="700" fill="#6a2c91">① 列向自注意力（跨特征交互：同一行内各列特征与标签彼此聚合）</text>
+<path d="M366 135 V268" fill="none" stroke="#1e6f50" stroke-width="2.2" marker-end="url(#arrG)"/>
+<rect x="364" y="334" width="332" height="140" rx="8" fill="#ffffff" stroke="#26538d" stroke-width="1.4"/>
+<text x="530.0" y="355.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">v2 两大关键创新设计</text>
+<text x="530.0" y="371.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">② 行向自注意力（跨样本ICL：同列内测试样本检索相似训练样本）</text>
+<text x="530.0" y="386.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">③ 随机属性词元化（Randomized Feature Tokenization）：</text>
+<text x="530.0" y="401.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   为每列叠加随机正交标识向量 p_j ∼ N(0,I)，既防止完全相同数值</text>
+<text x="530.0" y="416.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   的不同列不可区分，又在期望意义上严格保持列置换不变性</text>
+<text x="530.0" y="431.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">④ 训练集 KV 缓存：一次编码训练集，批量毫秒级查询海量测试点</text>
+<rect x="730" y="58" width="292" height="435" rx="8" fill="#f9f7f2" stroke="#dcd2be" stroke-width="1.3"/>
+<text x="744" y="79" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 C：严格防测试泄漏的行注意力掩码</text>
+<text x="876" y="106" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="700" fill="#1a2b4c">行向注意力可见性矩阵 (Key 列 ← Query 行)</text>
+<text x="778" y="146" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Tr₁</text>
+<text x="801" y="121" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Tr₁</text>
+<text x="778" y="178" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Tr₂</text>
+<text x="833" y="121" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Tr₂</text>
+<text x="778" y="210" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Tr₃</text>
+<text x="865" y="121" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Tr₃</text>
+<text x="778" y="242" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Te₁</text>
+<text x="897" y="121" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Te₁</text>
+<text x="778" y="274" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Te₂</text>
+<text x="929" y="121" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.5" font-weight="700" fill="#1a2b4c">Te₂</text>
+<rect x="786.0" y="126.0" width="30.0" height="30.0" rx="3" fill="#1e6f50" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="801" y="146" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="818.0" y="126.0" width="30.0" height="30.0" rx="3" fill="#1e6f50" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="833" y="146" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="850.0" y="126.0" width="30.0" height="30.0" rx="3" fill="#1e6f50" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="865" y="146" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="882.0" y="126.0" width="30.0" height="30.0" rx="3" fill="#eef2f7" stroke="#ffffff" stroke-width="1.1"/>
+<text x="897" y="146" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#a82e2e">✕</text>
+<rect x="914.0" y="126.0" width="30.0" height="30.0" rx="3" fill="#eef2f7" stroke="#ffffff" stroke-width="1.1"/>
+<text x="929" y="146" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#a82e2e">✕</text>
+<rect x="786.0" y="158.0" width="30.0" height="30.0" rx="3" fill="#1e6f50" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="801" y="178" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="818.0" y="158.0" width="30.0" height="30.0" rx="3" fill="#1e6f50" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="833" y="178" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="850.0" y="158.0" width="30.0" height="30.0" rx="3" fill="#1e6f50" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="865" y="178" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="882.0" y="158.0" width="30.0" height="30.0" rx="3" fill="#eef2f7" stroke="#ffffff" stroke-width="1.1"/>
+<text x="897" y="178" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#a82e2e">✕</text>
+<rect x="914.0" y="158.0" width="30.0" height="30.0" rx="3" fill="#eef2f7" stroke="#ffffff" stroke-width="1.1"/>
+<text x="929" y="178" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#a82e2e">✕</text>
+<rect x="786.0" y="190.0" width="30.0" height="30.0" rx="3" fill="#1e6f50" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="801" y="210" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="818.0" y="190.0" width="30.0" height="30.0" rx="3" fill="#1e6f50" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="833" y="210" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="850.0" y="190.0" width="30.0" height="30.0" rx="3" fill="#1e6f50" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="865" y="210" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="882.0" y="190.0" width="30.0" height="30.0" rx="3" fill="#eef2f7" stroke="#ffffff" stroke-width="1.1"/>
+<text x="897" y="210" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#a82e2e">✕</text>
+<rect x="914.0" y="190.0" width="30.0" height="30.0" rx="3" fill="#eef2f7" stroke="#ffffff" stroke-width="1.1"/>
+<text x="929" y="210" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#a82e2e">✕</text>
+<rect x="786.0" y="222.0" width="30.0" height="30.0" rx="3" fill="#26538d" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="801" y="242" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="818.0" y="222.0" width="30.0" height="30.0" rx="3" fill="#26538d" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="833" y="242" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="850.0" y="222.0" width="30.0" height="30.0" rx="3" fill="#26538d" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="865" y="242" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="882.0" y="222.0" width="30.0" height="30.0" rx="3" fill="#eef2f7" stroke="#ffffff" stroke-width="1.1"/>
+<text x="897" y="242" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#a82e2e">✕</text>
+<rect x="914.0" y="222.0" width="30.0" height="30.0" rx="3" fill="#eef2f7" stroke="#ffffff" stroke-width="1.1"/>
+<text x="929" y="242" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#a82e2e">✕</text>
+<rect x="786.0" y="254.0" width="30.0" height="30.0" rx="3" fill="#26538d" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="801" y="274" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="818.0" y="254.0" width="30.0" height="30.0" rx="3" fill="#26538d" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="833" y="274" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="850.0" y="254.0" width="30.0" height="30.0" rx="3" fill="#26538d" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+<text x="865" y="274" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">✓</text>
+<rect x="882.0" y="254.0" width="30.0" height="30.0" rx="3" fill="#eef2f7" stroke="#ffffff" stroke-width="1.1"/>
+<text x="897" y="274" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#a82e2e">✕</text>
+<rect x="914.0" y="254.0" width="30.0" height="30.0" rx="3" fill="#eef2f7" stroke="#ffffff" stroke-width="1.1"/>
+<text x="929" y="274" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#a82e2e">✕</text>
+<rect x="746" y="304" width="260" height="170" rx="8" fill="#ffffff" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="876.0" y="325.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">单向二分图掩码的两条铁律</text>
+<text x="876.0" y="341.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">1. 训练行 ↔ 训练行（绿✓）：全双向互看，</text>
+<text x="876.0" y="356.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   协同估计特征分布、缺失模式与噪声水平</text>
+<text x="876.0" y="371.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">2. 测试行 → 训练行（蓝✓）：只读检索训练证据</text>
+<text x="876.0" y="386.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">3. 严禁任何行关注测试行（✕）：</text>
+<text x="876.0" y="401.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   一则彻底阻断测试集分布泄漏（Transductive</text>
+<text x="876.0" y="416.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   Leakage），二则保证预测单点与预测一万点</text>
+<text x="876.0" y="431.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   给出逐位完全一致的概率输出</text>
+<text x="520.0" y="523" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#546378">图 19.1 TabPFN v2 二维单元格交替注意力、随机属性词元与严格防测试泄漏掩码矩阵</text>
+</svg>

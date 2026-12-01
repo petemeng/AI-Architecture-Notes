@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 495" role="img" aria-label="Ch12 缩放点积多头注意力、旋转位置编码（RoPE）与集合置换不变性定理">
+<defs>
+<marker id="arrN" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1a2b4c"/></marker>
+<marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#26538d"/></marker>
+<marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1e6f50"/></marker>
+<marker id="arrO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#c25915"/></marker>
+<marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#6a2c91"/></marker>
+<marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#a82e2e"/></marker>
+<marker id="inhR" markerWidth="8" markerHeight="10" refX="4" refY="5" orient="auto"><line x1="4" y1="1" x2="4" y2="9" stroke="#a82e2e" stroke-width="2.4"/></marker>
+</defs>
+<rect x="0" y="0" width="1040" height="495" rx="12" fill="#ffffff" stroke="#ccd6e4" stroke-width="1.5"/>
+<rect x="0" y="0" width="1040" height="46" rx="12" fill="#1a2b4c"/>
+<rect x="0" y="24" width="1040" height="22" fill="#1a2b4c"/>
+<text x="24" y="29" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#ffffff">Ch12 缩放点积多头注意力、旋转位置编码（RoPE）与集合置换不变性定理</text>
+<text x="1018" y="29" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#d0ddf0">Transformer与TabPFN的核心算子</text>
+<rect x="20" y="60" width="355" height="395" rx="8" fill="#f5f8fc" stroke="#c5d3e6" stroke-width="1.3"/>
+<text x="34" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 A：Scaled Dot-Product 温度缩放防饱和</text>
+<rect x="46" y="102" width="92" height="46" rx="8" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="92.0" y="123.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">Q = XW_Q</text>
+<text x="92.0" y="139.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">ℝ^{L×d_k}</text>
+<rect x="152" y="102" width="92" height="46" rx="8" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="198.0" y="123.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">K = XW_K</text>
+<text x="198.0" y="139.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">ℝ^{L×d_k}</text>
+<rect x="258" y="102" width="92" height="46" rx="8" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="304.0" y="123.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">V = XW_V</text>
+<text x="304.0" y="139.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">ℝ^{L×d_v}</text>
+<path d="M92 150 V186 H132" fill="none" stroke="#26538d" stroke-width="1.8" marker-end="url(#arrB)"/>
+<path d="M198 150 V186 H162" fill="none" stroke="#26538d" stroke-width="1.8" marker-end="url(#arrB)"/>
+<rect x="66" y="188" width="162" height="54" rx="8" fill="#fef3e6" stroke="#c25915" stroke-width="1.4"/>
+<text x="147.0" y="209.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">点积与方差归一化</text>
+<text x="147.0" y="225.5" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="10.3" fill="#36465e">S = Q K⊤ / √d_k</text>
+<path d="M147 244 V276" fill="none" stroke="#c25915" stroke-width="1.8" marker-end="url(#arrO)"/>
+<rect x="66" y="278" width="162" height="52" rx="8" fill="#f3ecf9" stroke="#6a2c91" stroke-width="1.4"/>
+<text x="147.0" y="299.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">掩码与行 Softmax</text>
+<text x="147.0" y="315.5" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="10.3" fill="#36465e">A = softmax(S + M)</text>
+<path d="M147 332 V368 H192" fill="none" stroke="#6a2c91" stroke-width="1.8" marker-end="url(#arrP)"/>
+<path d="M304 150 V368 H242" fill="none" stroke="#1e6f50" stroke-width="1.8" marker-end="url(#arrG)"/>
+<rect x="88" y="370" width="220" height="62" rx="8" fill="#ffffff" stroke="#26538d" stroke-width="1.4"/>
+<text x="198.0" y="391.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">加权凸组合输出 A·V</text>
+<text x="198.0" y="407.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">若不除以 √d_k：点积方差为 d_k</text>
+<text x="198.0" y="422.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">导致 Softmax 落入梯度归零饱和区</text>
+<rect x="390" y="60" width="305" height="395" rx="8" fill="#f9f7f2" stroke="#dcd2be" stroke-width="1.3"/>
+<text x="404" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 B：RoPE 复平面旋转编码相对距离</text>
+<circle cx="542.0" cy="215.0" r="76" fill="#ffffff" stroke="#8fa8cb" stroke-width="1.4"/>
+<line x1="455.0" y1="215.0" x2="630.0" y2="215.0" stroke="#cbd6e6" stroke-width="1.2"/>
+<line x1="542.0" y1="130.0" x2="542.0" y2="300.0" stroke="#cbd6e6" stroke-width="1.2"/>
+<path d="M542 215 L605 175" fill="none" stroke="#26538d" stroke-width="2.3" marker-end="url(#arrB)"/>
+<path d="M542 215 L562 142" fill="none" stroke="#a82e2e" stroke-width="2.3" marker-end="url(#arrR)"/>
+<text x="612" y="170" text-anchor="start" font-family="'JetBrains Mono','Consolas',monospace" font-size="10.2" font-weight="700" fill="#26538d">R(mθ) q_m</text>
+<text x="568" y="138" text-anchor="start" font-family="'JetBrains Mono','Consolas',monospace" font-size="10.2" font-weight="700" fill="#a82e2e">R(nθ) k_n</text>
+<rect x="410" y="322" width="266" height="110" rx="8" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="543.0" y="343.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">正交旋转内积恒等式</text>
+<text x="543.0" y="359.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">⟨R_m q, R_n k⟩ = Re[ q⊤ R_{n-m} k ]</text>
+<text x="543.0" y="374.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">内积仅严格依赖相对距离 (m − n)</text>
+<text x="543.0" y="389.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">天然适用于一维序列（DNA/蛋白质/文本）</text>
+<rect x="710" y="60" width="310" height="395" rx="8" fill="#f5f8fc" stroke="#c5d3e6" stroke-width="1.3"/>
+<text x="724" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 C：无位置编码 = 集合置换等变算子</text>
+<rect x="730" y="108" width="270" height="96" rx="8" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="865.0" y="129.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">去除位置编码后的纯自注意力层</text>
+<text x="865.0" y="145.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">对任意行置换矩阵 Π ∈ {0,1}^{N×N}：</text>
+<text x="865.0" y="160.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">Attn(Π X) = Π · Attn(X)</text>
+<text x="865.0" y="175.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">打乱表格样本顺序或特征列顺序</text>
+<text x="865.0" y="190.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">输出严格同步置换，预测分布完全不变</text>
+<path d="M865 206 V244" fill="none" stroke="#1e6f50" stroke-width="2.1" marker-end="url(#arrG)"/>
+<rect x="730" y="246" width="270" height="186" rx="8" fill="#ffffff" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="865.0" y="267.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">为何这是表格基础模型的核心数学性质</text>
+<text x="865.0" y="283.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">1. 表格数据的第 i 行样本与第 j 行样本之间</text>
+<text x="865.0" y="298.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   没有自然语言那样的先后语序（i.i.d.可交换性）</text>
+<text x="865.0" y="313.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">2. 列顺序把‘株高’放在第1列或第8列不应改变预测</text>
+<text x="865.0" y="328.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">3. Set Transformer 与 TabPFN 正是利用无位置编码</text>
+<text x="865.0" y="343.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">   自注意力精确实现贝叶斯可交换集合推断</text>
+<text x="520.0" y="483" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#546378">图 12.1 缩放点积注意力、序列相对旋转编码（RoPE）与无位置编码集合置换等变性的统一视角</text>
+</svg>

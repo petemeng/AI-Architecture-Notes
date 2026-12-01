@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 485" role="img" aria-label="Ch22 可解释人工智能（XAI）：合作博弈论 Shapley 值与 GNNExplainer 互信息子图掩码">
+<defs>
+<marker id="arrN" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1a2b4c"/></marker>
+<marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#26538d"/></marker>
+<marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1e6f50"/></marker>
+<marker id="arrO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#c25915"/></marker>
+<marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#6a2c91"/></marker>
+<marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#a82e2e"/></marker>
+<marker id="inhR" markerWidth="8" markerHeight="10" refX="4" refY="5" orient="auto"><line x1="4" y1="1" x2="4" y2="9" stroke="#a82e2e" stroke-width="2.4"/></marker>
+</defs>
+<rect x="0" y="0" width="1040" height="485" rx="12" fill="#ffffff" stroke="#ccd6e4" stroke-width="1.5"/>
+<rect x="0" y="0" width="1040" height="46" rx="12" fill="#1a2b4c"/>
+<rect x="0" y="24" width="1040" height="22" fill="#1a2b4c"/>
+<text x="24" y="29" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#ffffff">Ch22 可解释人工智能（XAI）：合作博弈论 Shapley 值与 GNNExplainer 互信息子图掩码</text>
+<text x="1018" y="29" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#d0ddf0">从黑箱预测到可检验生物学机制</text>
+<rect x="20" y="60" width="495" height="385" rx="8" fill="#f5f8fc" stroke="#c5d3e6" stroke-width="1.3"/>
+<text x="34" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 A：SHAP 可加特征归因 f(x) = φ₀ + ∑_{j=1..p} φ_j（满足局部保真、缺失与对称公理）</text>
+<line x1="82.0" y1="130.0" x2="82.0" y2="385.0" stroke="#6b84ab" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="82" y="115" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="700" fill="#516075">基线期望 E[f(X)] = 0.18</text>
+<rect x="82.0" y="152.0" width="145.0" height="28.0" rx="4" fill="#1e6f50" opacity="0.85"/>
+<text x="237" y="170" text-anchor="start" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="700" fill="#1e6f50">+0.34  保守催化域P-loop完整</text>
+<rect x="227.0" y="200.0" width="108.0" height="28.0" rx="4" fill="#1e6f50" opacity="0.85"/>
+<text x="345" y="218" text-anchor="start" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="700" fill="#1e6f50">+0.25  ESM-2进化保守熵极低</text>
+<rect x="275.0" y="248.0" width="60.0" height="28.0" rx="4" fill="#a82e2e" opacity="0.85"/>
+<text x="265" y="266" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="700" fill="#a82e2e">−0.14  存在高同源旁系拷贝补偿</text>
+<rect x="275.0" y="296.0" width="86.0" height="28.0" rx="4" fill="#1e6f50" opacity="0.85"/>
+<text x="371" y="314" text-anchor="start" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="700" fill="#1e6f50">+0.20  单拷贝管家转录接触中心</text>
+<line x1="361.0" y1="130.0" x2="361.0" y2="385.0" stroke="#1a2b4c" stroke-width="2.0"/>
+<text x="361" y="408" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.2" font-weight="700" fill="#1a2b4c">单样本最终预测概率 f(x) = 0.83（高置信必需基因候选）</text>
+<rect x="532" y="60" width="488" height="385" rx="8" fill="#f9f7f2" stroke="#dcd2be" stroke-width="1.3"/>
+<text x="546" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 B：GNNExplainer 最大化预测与子图互信息 max_M I(Y, (G_S, X_S))</text>
+<line x1="615.0" y1="165.0" x2="695.0" y2="135.0" stroke="#cbd6e6" stroke-width="1.5" stroke-dasharray="4,4"/>
+<line x1="615.0" y1="165.0" x2="665.0" y2="240.0" stroke="#cbd6e6" stroke-width="1.5" stroke-dasharray="4,4"/>
+<line x1="695.0" y1="135.0" x2="775.0" y2="185.0" stroke="#cbd6e6" stroke-width="1.5" stroke-dasharray="4,4"/>
+<line x1="765.0" y1="285.0" x2="890.0" y2="265.0" stroke="#cbd6e6" stroke-width="1.5" stroke-dasharray="4,4"/>
+<line x1="875.0" y1="155.0" x2="945.0" y2="205.0" stroke="#cbd6e6" stroke-width="1.5" stroke-dasharray="4,4"/>
+<line x1="890.0" y1="265.0" x2="945.0" y2="205.0" stroke="#cbd6e6" stroke-width="1.5" stroke-dasharray="4,4"/>
+<line x1="695.0" y1="135.0" x2="665.0" y2="240.0" stroke="#a82e2e" stroke-width="3.2"/>
+<line x1="665.0" y1="240.0" x2="775.0" y2="185.0" stroke="#a82e2e" stroke-width="3.2"/>
+<line x1="665.0" y1="240.0" x2="765.0" y2="285.0" stroke="#a82e2e" stroke-width="3.2"/>
+<line x1="775.0" y1="185.0" x2="765.0" y2="285.0" stroke="#a82e2e" stroke-width="3.2"/>
+<line x1="775.0" y1="185.0" x2="875.0" y2="155.0" stroke="#a82e2e" stroke-width="3.2"/>
+<circle cx="615.0" cy="165.0" r="12" fill="#ecf1f8" stroke="#8fa8cb" stroke-width="1.4"/>
+<text x="615.0" y="168.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">R1</text>
+<circle cx="695.0" cy="135.0" r="16" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="695.0" y="138.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">R2</text>
+<circle cx="665.0" cy="240.0" r="16" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="665.0" y="243.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">R3</text>
+<circle cx="775.0" cy="185.0" r="16" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="775.0" y="188.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">R4</text>
+<circle cx="765.0" cy="285.0" r="16" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="765.0" y="288.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">R5</text>
+<circle cx="875.0" cy="155.0" r="16" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="875.0" y="158.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">R6</text>
+<circle cx="890.0" cy="265.0" r="12" fill="#ecf1f8" stroke="#8fa8cb" stroke-width="1.4"/>
+<text x="890.0" y="268.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">R7</text>
+<circle cx="945.0" cy="205.0" r="12" fill="#ecf1f8" stroke="#8fa8cb" stroke-width="1.4"/>
+<text x="945.0" y="208.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">R8</text>
+<rect x="556" y="326" width="440" height="102" rx="8" fill="#ffffff" stroke="#26538d" stroke-width="1.4"/>
+<text x="776.0" y="347.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">连续边掩码 M ∈ [0,1]^{|E|} + 熵稀疏正则优化（Bingo 致死基序定位器）</text>
+<text x="776.0" y="363.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">目标：min_M  − ∑_c 1[ŷ=c] log P_Φ(Y=c | G_c ⊙ σ(M), X_c) + λ₁ ‖σ(M)‖₁ + λ₂ H(σ(M))</text>
+<text x="776.0" y="378.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">剔除对预测无贡献的 85% 外周环区接触边，仅保留维持催化口袋完整的最小充分子图</text>
+<text x="776.0" y="393.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">警示：原始注意力权重 α_ij 不等于因果贡献度，必须配合掩码扰动或积分梯度交叉验证</text>
+<text x="520.0" y="473" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#546378">图 22.1 表格/特征级 Shapley 瀑布归因图与图神经网络最小充分解释子图提取机制</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 490" role="img" aria-label="Ch06 数值特征分段线性/周期嵌入（PLE）、归一化层几何与 Pre-LN 残差梯度高速公路">
+<defs>
+<marker id="arrN" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1a2b4c"/></marker>
+<marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#26538d"/></marker>
+<marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1e6f50"/></marker>
+<marker id="arrO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#c25915"/></marker>
+<marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#6a2c91"/></marker>
+<marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#a82e2e"/></marker>
+<marker id="inhR" markerWidth="8" markerHeight="10" refX="4" refY="5" orient="auto"><line x1="4" y1="1" x2="4" y2="9" stroke="#a82e2e" stroke-width="2.4"/></marker>
+</defs>
+<rect x="0" y="0" width="1040" height="490" rx="12" fill="#ffffff" stroke="#ccd6e4" stroke-width="1.5"/>
+<rect x="0" y="0" width="1040" height="46" rx="12" fill="#1a2b4c"/>
+<rect x="0" y="24" width="1040" height="22" fill="#1a2b4c"/>
+<text x="24" y="29" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#ffffff">Ch06 数值特征分段线性/周期嵌入（PLE）、归一化层几何与 Pre-LN 残差梯度高速公路</text>
+<text x="1018" y="29" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#d0ddf0">现代深度网络基础积木</text>
+<rect x="20" y="60" width="330" height="390" rx="8" fill="#f5f8fc" stroke="#c5d3e6" stroke-width="1.3"/>
+<text x="34" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 A：标量数值嵌入缓解 MLP 低频偏置</text>
+<rect x="42" y="106" width="286" height="64" rx="8" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="185.0" y="127.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">原始标量 x_j ∈ ℝ¹</text>
+<text x="185.0" y="143.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">直接送入线性层易丢失高频阈值细节</text>
+<path d="M185 172 V204" fill="none" stroke="#26538d" stroke-width="2" marker-end="url(#arrB)"/>
+<rect x="42" y="206" width="286" height="98" rx="8" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="185.0" y="227.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">PLE / 周期傅里叶数值编码</text>
+<text x="185.0" y="243.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">[sin(2π c₁ x_j), cos(2π c₁ x_j), ...]</text>
+<text x="185.0" y="258.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">或分位数分箱分段线性向量 e_j ∈ ℝ^d</text>
+<text x="185.0" y="273.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">使后续线性层具备精细区间分辨力</text>
+<path d="M185 306 V338" fill="none" stroke="#1e6f50" stroke-width="2" marker-end="url(#arrG)"/>
+<rect x="42" y="340" width="286" height="82" rx="8" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="185.0" y="361.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">门控前馈层 SwiGLU</text>
+<text x="185.0" y="377.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">SwiGLU(x) = (Swish(xW_g) ⊙ xW_v) W_o</text>
+<text x="185.0" y="392.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">双线性门控显著提升特征交互容量</text>
+<rect x="366" y="60" width="318" height="390" rx="8" fill="#f9f7f2" stroke="#dcd2be" stroke-width="1.3"/>
+<text x="380" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 B：BatchNorm vs LayerNorm / RMSNorm</text>
+<text x="525" y="110" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" font-weight="700" fill="#1a2b4c">输入激活张量 (Batch N × Tokens L × Dim d)</text>
+<rect x="400.0" y="132.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="422.0" y="132.0" width="20.0" height="20.0" rx="2" fill="#f9dec9" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="444.0" y="132.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="466.0" y="132.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="488.0" y="132.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="400.0" y="154.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="422.0" y="154.0" width="20.0" height="20.0" rx="2" fill="#f9dec9" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="444.0" y="154.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="466.0" y="154.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="488.0" y="154.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="400.0" y="176.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="422.0" y="176.0" width="20.0" height="20.0" rx="2" fill="#f9dec9" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="444.0" y="176.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="466.0" y="176.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="488.0" y="176.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="400.0" y="198.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="422.0" y="198.0" width="20.0" height="20.0" rx="2" fill="#f9dec9" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="444.0" y="198.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="466.0" y="198.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="488.0" y="198.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<text x="455" y="240" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.2" font-weight="700" fill="#c25915">BatchNorm：跨样本 N 统计</text>
+<text x="455" y="257" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.6" font-weight="400" fill="#516075">小batch或变长序列下失稳</text>
+<rect x="545.0" y="132.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="567.0" y="132.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="589.0" y="132.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="611.0" y="132.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="633.0" y="132.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="545.0" y="154.0" width="20.0" height="20.0" rx="2" fill="#d4e3f7" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="567.0" y="154.0" width="20.0" height="20.0" rx="2" fill="#d4e3f7" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="589.0" y="154.0" width="20.0" height="20.0" rx="2" fill="#d4e3f7" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="611.0" y="154.0" width="20.0" height="20.0" rx="2" fill="#d4e3f7" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="633.0" y="154.0" width="20.0" height="20.0" rx="2" fill="#d4e3f7" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="545.0" y="176.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="567.0" y="176.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="589.0" y="176.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="611.0" y="176.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="633.0" y="176.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="545.0" y="198.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="567.0" y="198.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="589.0" y="198.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="611.0" y="198.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<rect x="633.0" y="198.0" width="20.0" height="20.0" rx="2" fill="#ffffff" stroke="#8c9db5" stroke-width="1.1"/>
+<text x="600" y="240" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.2" font-weight="700" fill="#26538d">LayerNorm / RMSNorm</text>
+<text x="600" y="257" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.6" font-weight="400" fill="#516075">单词元内跨通道 d 独立归一化</text>
+<rect x="386" y="290" width="278" height="132" rx="8" fill="#ffffff" stroke="#26538d" stroke-width="1.4"/>
+<text x="525.0" y="311.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">RMSNorm 精简公式（LLaMA/现代架构标配）</text>
+<text x="525.0" y="327.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">RMS(x) = √( (1/d) ∑_{i=1..d} x_i² + ε )</text>
+<text x="525.0" y="342.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">y = (x / RMS(x)) ⊙ γ</text>
+<text x="525.0" y="357.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">省去均值中心化，算子带宽开销降低约 30%</text>
+<rect x="700" y="60" width="320" height="390" rx="8" fill="#f5f8fc" stroke="#c5d3e6" stroke-width="1.3"/>
+<text x="714" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 C：Pre-LN 恒等残差梯度直通主干</text>
+<line x1="765.0" y1="102.0" x2="765.0" y2="415.0" stroke="#1e6f50" stroke-width="3.4"/>
+<path d="M765 102 V415" fill="none" stroke="#1e6f50" stroke-width="3.2" marker-end="url(#arrG)"/>
+<path d="M765 140 H835 V172" fill="none" stroke="#26538d" stroke-width="1.8" marker-end="url(#arrB)"/>
+<rect x="792" y="174" width="198" height="56" rx="8" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="891.0" y="195.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">RMSNorm → Attention / MLP</text>
+<text x="891.0" y="211.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">子层变换 F_l(LN(x_l))</text>
+<path d="M891 232 V275 H777" fill="none" stroke="#26538d" stroke-width="1.8" marker-end="url(#arrB)"/>
+<circle cx="765.0" cy="275.0" r="11" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="765.0" y="278.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">+</text>
+<text x="875" y="342" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="10.8" font-weight="700" fill="#1e6f50">∂x_L / ∂x_l = I + ∑ ∂F / ∂x_l</text>
+<text x="875" y="366" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10" font-weight="400" fill="#1a2b4c">单位矩阵 I 保底：百层深网梯度不归零</text>
+<text x="875" y="388" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="400" fill="#516075">Pre-LN 无需漫长预热即可稳定收敛</text>
+<text x="520.0" y="478" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#546378">图 6.1 数值特征高频编码、通道级归一化与 Pre-LN 恒等残差流的协同稳定机制</text>
+</svg>

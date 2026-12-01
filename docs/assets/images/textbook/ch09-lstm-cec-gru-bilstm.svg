@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 515" role="img" aria-label="Ch09 LSTM 恒定误差旋转木马（CEC）三门控微电路与双向 BiLSTM 序列融合架构">
+<defs>
+<marker id="arrN" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1a2b4c"/></marker>
+<marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#26538d"/></marker>
+<marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1e6f50"/></marker>
+<marker id="arrO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#c25915"/></marker>
+<marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#6a2c91"/></marker>
+<marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#a82e2e"/></marker>
+<marker id="inhR" markerWidth="8" markerHeight="10" refX="4" refY="5" orient="auto"><line x1="4" y1="1" x2="4" y2="9" stroke="#a82e2e" stroke-width="2.4"/></marker>
+</defs>
+<rect x="0" y="0" width="1040" height="515" rx="12" fill="#ffffff" stroke="#ccd6e4" stroke-width="1.5"/>
+<rect x="0" y="0" width="1040" height="46" rx="12" fill="#1a2b4c"/>
+<rect x="0" y="24" width="1040" height="22" fill="#1a2b4c"/>
+<text x="24" y="29" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#ffffff">Ch09 LSTM 恒定误差旋转木马（CEC）三门控微电路与双向 BiLSTM 序列融合架构</text>
+<text x="1018" y="29" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#d0ddf0">序列门控经典基石</text>
+<rect x="20" y="60" width="575" height="415" rx="8" fill="#f5f8fc" stroke="#c5d3e6" stroke-width="1.3"/>
+<text x="34" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 A：LSTM 单元内部加法细胞状态主干（Cell State c_t）与三道 Sigmoid 门</text>
+<path d="M44 132 H568" fill="none" stroke="#1e6f50" stroke-width="3.6" marker-end="url(#arrG)"/>
+<text x="55" y="116" text-anchor="start" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.6" font-weight="700" fill="#1e6f50">c_{t-1} 细胞记忆高速公路（加法更新无矩阵连乘）</text>
+<text x="555" y="116" text-anchor="end" font-family="'JetBrains Mono','Consolas',monospace" font-size="11.5" font-weight="700" fill="#1e6f50">c_t</text>
+<circle cx="175.0" cy="132.0" r="14" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="175.0" y="135.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">⊙</text>
+<circle cx="345.0" cy="132.0" r="14" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="345.0" y="135.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">+</text>
+<circle cx="345.0" cy="208.0" r="13" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="345.0" y="211.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">⊙</text>
+<rect x="455.0" y="166.0" width="52.0" height="26.0" rx="6" fill="#fef3e6" stroke="#c25915" stroke-width="1.1"/>
+<text x="481" y="183" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="10.2" font-weight="700" fill="#8f3f0b">tanh</text>
+<circle cx="481.0" cy="236.0" r="13" fill="#f3ecf9" stroke="#6a2c91" stroke-width="1.4"/>
+<text x="481.0" y="239.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">⊙</text>
+<rect x="133" y="292" width="84" height="54" rx="8" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="175.0" y="313.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">遗忘门 f_t</text>
+<text x="175.0" y="329.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">σ(W_f[h,x]+b_f)</text>
+<text x="175.0" y="344.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">b_f≈+1 保记忆</text>
+<rect x="246" y="292" width="84" height="54" rx="8" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="288.0" y="313.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">输入门 i_t</text>
+<text x="288.0" y="329.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">σ(W_i[h,x]+b_i)</text>
+<text x="288.0" y="344.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">写入比例门控</text>
+<rect x="344" y="292" width="88" height="54" rx="8" fill="#fef3e6" stroke="#c25915" stroke-width="1.4"/>
+<text x="388.0" y="313.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">候选态 g_t</text>
+<text x="388.0" y="329.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">tanh(W_g[h,x])</text>
+<text x="388.0" y="344.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">新信息内容</text>
+<rect x="444" y="292" width="84" height="54" rx="8" fill="#f3ecf9" stroke="#6a2c91" stroke-width="1.4"/>
+<text x="486.0" y="313.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">输出门 o_t</text>
+<text x="486.0" y="329.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">σ(W_o[h,x]+b_o)</text>
+<text x="486.0" y="344.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">对外暴露门控</text>
+<path d="M175 292 V148" fill="none" stroke="#a82e2e" stroke-width="1.8" marker-end="url(#arrR)"/>
+<path d="M288 292 V208 H330" fill="none" stroke="#26538d" stroke-width="1.8" marker-end="url(#arrB)"/>
+<path d="M388 292 V208 H360" fill="none" stroke="#c25915" stroke-width="1.8" marker-end="url(#arrO)"/>
+<path d="M345 194 V148" fill="none" stroke="#1e6f50" stroke-width="2.0" marker-end="url(#arrG)"/>
+<path d="M481 132 V164" fill="none" stroke="#1e6f50" stroke-width="1.8" marker-end="url(#arrG)"/>
+<path d="M481 193 V221" fill="none" stroke="#c25915" stroke-width="1.8" marker-end="url(#arrO)"/>
+<path d="M486 292 V251" fill="none" stroke="#6a2c91" stroke-width="1.8" marker-end="url(#arrP)"/>
+<path d="M495 236 H568" fill="none" stroke="#6a2c91" stroke-width="2.4" marker-end="url(#arrP)"/>
+<text x="566" y="226" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.8" font-weight="700" fill="#6a2c91">隐状态 h_t</text>
+<line x1="60.0" y1="385.0" x2="535.0" y2="385.0" stroke="#26538d" stroke-width="2.2"/>
+<text x="305" y="406" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.2" font-weight="700" fill="#1a2b4c">拼接输入 [h_{t-1}, x_t] 广播送入四组仿射门控；核心梯度 ∂c_t / ∂c_{t-1} ≈ f_t ∈ (0,1)</text>
+<text x="305" y="452" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="400" fill="#516075">GRU 精简变体：合并 c_t 与 h_t，以更新门 z_t 耦合遗忘与写入 h_t = (1−z_t)⊙h_{t-1} + z_t⊙h̃_t</text>
+<rect x="610" y="60" width="410" height="415" rx="8" fill="#f9f7f2" stroke="#dcd2be" stroke-width="1.3"/>
+<text x="624" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 B：双向 BiLSTM 全序列上下文拼合与因果边界</text>
+<rect x="624.0" y="372.0" width="48.0" height="28.0" rx="5" fill="#ffffff" stroke="#6b84ab" stroke-width="1.1"/>
+<text x="648" y="390" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.8" font-weight="400" fill="#1a2b4c">Met₁</text>
+<circle cx="648.0" cy="295.0" r="17" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="648.0" y="298.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">→</text>
+<circle cx="648.0" cy="218.0" r="17" fill="#f3ecf9" stroke="#6a2c91" stroke-width="1.4"/>
+<text x="648.0" y="221.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">←</text>
+<path d="M648 372 V314" fill="none" stroke="#26538d" stroke-width="1.4" marker-end="url(#arrB)"/>
+<path d="M648 276 V154" fill="none" stroke="#26538d" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrB)"/>
+<path d="M648 200 V154" fill="none" stroke="#6a2c91" stroke-width="1.3" marker-end="url(#arrP)"/>
+<path d="M666 295 H693" fill="none" stroke="#26538d" stroke-width="1.8" marker-end="url(#arrB)"/>
+<path d="M693 218 H666" fill="none" stroke="#6a2c91" stroke-width="1.8" marker-end="url(#arrP)"/>
+<rect x="688.0" y="372.0" width="48.0" height="28.0" rx="5" fill="#ffffff" stroke="#6b84ab" stroke-width="1.1"/>
+<text x="712" y="390" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.8" font-weight="400" fill="#1a2b4c">Arg₂</text>
+<circle cx="712.0" cy="295.0" r="17" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="712.0" y="298.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">→</text>
+<circle cx="712.0" cy="218.0" r="17" fill="#f3ecf9" stroke="#6a2c91" stroke-width="1.4"/>
+<text x="712.0" y="221.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">←</text>
+<path d="M712 372 V314" fill="none" stroke="#26538d" stroke-width="1.4" marker-end="url(#arrB)"/>
+<path d="M712 276 V154" fill="none" stroke="#26538d" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrB)"/>
+<path d="M712 200 V154" fill="none" stroke="#6a2c91" stroke-width="1.3" marker-end="url(#arrP)"/>
+<path d="M730 295 H757" fill="none" stroke="#26538d" stroke-width="1.8" marker-end="url(#arrB)"/>
+<path d="M757 218 H730" fill="none" stroke="#6a2c91" stroke-width="1.8" marker-end="url(#arrP)"/>
+<rect x="752.0" y="372.0" width="48.0" height="28.0" rx="5" fill="#ffffff" stroke="#6b84ab" stroke-width="1.1"/>
+<text x="776" y="390" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.8" font-weight="400" fill="#1a2b4c">…</text>
+<circle cx="776.0" cy="295.0" r="17" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="776.0" y="298.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">→</text>
+<circle cx="776.0" cy="218.0" r="17" fill="#f3ecf9" stroke="#6a2c91" stroke-width="1.4"/>
+<text x="776.0" y="221.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">←</text>
+<path d="M776 372 V314" fill="none" stroke="#26538d" stroke-width="1.4" marker-end="url(#arrB)"/>
+<path d="M776 276 V154" fill="none" stroke="#26538d" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrB)"/>
+<path d="M776 200 V154" fill="none" stroke="#6a2c91" stroke-width="1.3" marker-end="url(#arrP)"/>
+<path d="M794 295 H821" fill="none" stroke="#26538d" stroke-width="1.8" marker-end="url(#arrB)"/>
+<path d="M821 218 H794" fill="none" stroke="#6a2c91" stroke-width="1.8" marker-end="url(#arrP)"/>
+<rect x="816.0" y="372.0" width="48.0" height="28.0" rx="5" fill="#ffffff" stroke="#6b84ab" stroke-width="1.1"/>
+<text x="840" y="390" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.8" font-weight="400" fill="#1a2b4c">Lys_t</text>
+<circle cx="840.0" cy="295.0" r="17" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="840.0" y="298.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">→</text>
+<circle cx="840.0" cy="218.0" r="17" fill="#f3ecf9" stroke="#6a2c91" stroke-width="1.4"/>
+<text x="840.0" y="221.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">←</text>
+<path d="M840 372 V314" fill="none" stroke="#26538d" stroke-width="1.4" marker-end="url(#arrB)"/>
+<path d="M840 276 V154" fill="none" stroke="#26538d" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrB)"/>
+<path d="M840 200 V154" fill="none" stroke="#6a2c91" stroke-width="1.3" marker-end="url(#arrP)"/>
+<path d="M858 295 H885" fill="none" stroke="#26538d" stroke-width="1.8" marker-end="url(#arrB)"/>
+<path d="M885 218 H858" fill="none" stroke="#6a2c91" stroke-width="1.8" marker-end="url(#arrP)"/>
+<rect x="880.0" y="372.0" width="48.0" height="28.0" rx="5" fill="#ffffff" stroke="#6b84ab" stroke-width="1.1"/>
+<text x="904" y="390" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.8" font-weight="400" fill="#1a2b4c">…</text>
+<circle cx="904.0" cy="295.0" r="17" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="904.0" y="298.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">→</text>
+<circle cx="904.0" cy="218.0" r="17" fill="#f3ecf9" stroke="#6a2c91" stroke-width="1.4"/>
+<text x="904.0" y="221.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">←</text>
+<path d="M904 372 V314" fill="none" stroke="#26538d" stroke-width="1.4" marker-end="url(#arrB)"/>
+<path d="M904 276 V154" fill="none" stroke="#26538d" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrB)"/>
+<path d="M904 200 V154" fill="none" stroke="#6a2c91" stroke-width="1.3" marker-end="url(#arrP)"/>
+<path d="M922 295 H949" fill="none" stroke="#26538d" stroke-width="1.8" marker-end="url(#arrB)"/>
+<path d="M949 218 H922" fill="none" stroke="#6a2c91" stroke-width="1.8" marker-end="url(#arrP)"/>
+<rect x="944.0" y="372.0" width="48.0" height="28.0" rx="5" fill="#ffffff" stroke="#6b84ab" stroke-width="1.1"/>
+<text x="968" y="390" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="9.8" font-weight="400" fill="#1a2b4c">Val_L</text>
+<circle cx="968.0" cy="295.0" r="17" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="968.0" y="298.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">→</text>
+<circle cx="968.0" cy="218.0" r="17" fill="#f3ecf9" stroke="#6a2c91" stroke-width="1.4"/>
+<text x="968.0" y="221.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">←</text>
+<path d="M968 372 V314" fill="none" stroke="#26538d" stroke-width="1.4" marker-end="url(#arrB)"/>
+<path d="M968 276 V154" fill="none" stroke="#26538d" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrB)"/>
+<path d="M968 200 V154" fill="none" stroke="#6a2c91" stroke-width="1.3" marker-end="url(#arrP)"/>
+<rect x="632" y="102" width="366" height="50" rx="8" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="815.0" y="123.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">双向拼接表征 h_t = [ h⃗_t ∥ h⃖_t ] ∈ ℝ^{2d}</text>
+<text x="815.0" y="139.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">同时聚合氨基端（N→C）与羧基端（C→N）完整序列环境</text>
+<rect x="632" y="416" width="366" height="46" rx="8" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="815.0" y="443.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">严禁越界：完整蛋白/DNA序列标注合法；因果时序预测禁用（泄漏未来）</text>
+<text x="520.0" y="503" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#546378">图 9.1 LSTM 恒定误差旋转木马加法门控方程与双向 BiLSTM 生物序列特征提取拓扑</text>
+</svg>

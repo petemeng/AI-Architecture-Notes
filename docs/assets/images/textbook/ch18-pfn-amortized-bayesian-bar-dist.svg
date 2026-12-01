@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" role="img" aria-label="Ch18 先验数据拟合网络（PFN）：离线合成先验预训练与单次前向摊销贝叶斯推理">
+<defs>
+<marker id="arrN" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1a2b4c"/></marker>
+<marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#26538d"/></marker>
+<marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1e6f50"/></marker>
+<marker id="arrO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#c25915"/></marker>
+<marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#6a2c91"/></marker>
+<marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#a82e2e"/></marker>
+<marker id="inhR" markerWidth="8" markerHeight="10" refX="4" refY="5" orient="auto"><line x1="4" y1="1" x2="4" y2="9" stroke="#a82e2e" stroke-width="2.4"/></marker>
+</defs>
+<rect x="0" y="0" width="1040" height="500" rx="12" fill="#ffffff" stroke="#ccd6e4" stroke-width="1.5"/>
+<rect x="0" y="0" width="1040" height="46" rx="12" fill="#1a2b4c"/>
+<rect x="0" y="24" width="1040" height="22" fill="#1a2b4c"/>
+<text x="24" y="29" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#ffffff">Ch18 先验数据拟合网络（PFN）：离线合成先验预训练与单次前向摊销贝叶斯推理</text>
+<text x="1018" y="29" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#d0ddf0">Müller et al. (2022) 核心定理</text>
+<rect x="20" y="60" width="505" height="400" rx="8" fill="#f5f8fc" stroke="#c5d3e6" stroke-width="1.3"/>
+<text x="34" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 A：两阶段范式转换——将耗时的逐数据集拟合摊销为一次前向传播</text>
+<rect x="42" y="102" width="460" height="122" rx="8" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="272.0" y="123.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">阶段一（仅离线执行一次）：在先验合成宇宙上最小化期望交叉熵</text>
+<text x="272.0" y="139.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">1. 从结构因果模型与高斯过程先验 p(D) 采样上亿个小表格 D = D_train ∪ {(x_test, y_test)}</text>
+<text x="272.0" y="154.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">2. 遮住 y_test，将整个训练集 (X_train, y_train) 与查询样本 x_test 作为上下文词元输入</text>
+<text x="272.0" y="169.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">3. 优化损失 L_PFN(θ) = E_{D ∼ p(D)} [ −log q_θ(y_test | x_test, D_train) ]</text>
+<text x="272.0" y="184.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">4. 定理证明：全局最优解 q_θ* 严格收敛于真实贝叶斯后验预测分布 p(y | x, D_train)</text>
+<path d="M272 226 V268" fill="none" stroke="#1e6f50" stroke-width="2.4" marker-end="url(#arrG)"/>
+<text x="355" y="252" text-anchor="start" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.2" font-weight="700" fill="#1e6f50">冻结全部网络权重 θ*（推理零梯度更新）</text>
+<rect x="42" y="272" width="460" height="162" rx="8" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="272.0" y="293.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">阶段二（在线面对全新真实用户数据集）：秒级上下文学习（ICL）</text>
+<text x="272.0" y="309.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">输入：你的真实实验小表格 D_real = {(x₁,y₁), ..., (x_N,y_N)} + 待预测样本 x_query</text>
+<text x="272.0" y="324.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">无需网格搜索超参、无需交叉验证调树深、无需反向传播跑 Epoch</text>
+<text x="272.0" y="339.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">单次 GPU 前向传播（&lt; 1 秒）直接输出校准分类概率或连续分布密度</text>
+<text x="272.0" y="354.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">本质对比：传统ML用优化器在参数空间找解；PFN用注意力在激活空间执行贝叶斯积分</text>
+<rect x="542" y="60" width="478" height="400" rx="8" fill="#f9f7f2" stroke="#dcd2be" stroke-width="1.3"/>
+<text x="556" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 B：Riemann 分段常数条形分布头（Bar Distribution）建模任意多峰连续回归</text>
+<path d="M596 392 H988" fill="none" stroke="#1a2b4c" stroke-width="1.6" marker-end="url(#arrN)"/>
+<path d="M596 392 V127" fill="none" stroke="#1a2b4c" stroke-width="1.6" marker-end="url(#arrN)"/>
+<text x="792.0" y="414" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.8" font-weight="700" fill="#1a2b4c">目标连续变量 y（按先验分位数切分为 B 个非等宽区间桶）</text>
+<text x="568" y="259.5" text-anchor="middle" transform="rotate(-90 568 259.5)" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.8" font-weight="700" fill="#1a2b4c">预测概率密度 q_θ(y | x, D)</text>
+<rect x="606.0" y="374.0" width="26.0" height="18.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="634.0" y="350.0" width="22.0" height="42.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="658.0" y="297.0" width="18.0" height="95.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="678.0" y="224.0" width="16.0" height="168.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="696.0" y="182.0" width="14.0" height="210.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="712.0" y="217.0" width="14.0" height="175.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="728.0" y="290.0" width="16.0" height="102.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="746.0" y="340.0" width="18.0" height="52.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="766.0" y="358.0" width="20.0" height="34.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="788.0" y="344.0" width="20.0" height="48.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="810.0" y="300.0" width="18.0" height="92.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="830.0" y="254.0" width="16.0" height="138.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="848.0" y="277.0" width="16.0" height="115.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="866.0" y="328.0" width="20.0" height="64.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="888.0" y="364.0" width="24.0" height="28.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<rect x="914.0" y="380.0" width="30.0" height="12.0" rx="2" fill="#26538d" stroke="#1a2b4c" stroke-width="1.1" opacity="0.8"/>
+<text x="792" y="118" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10" font-weight="700" fill="#1a2b4c">突破高斯单峰 MSE 假设：Softmax 输出 B 个桶概率，原生表达偏态、重尾与双峰后验</text>
+<text x="792" y="434" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10" font-weight="700" fill="#1e6f50">可同时解析读出后验均值 E[y]、中位数、任意分位数与保形置信区间</text>
+<text x="520.0" y="488" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#546378">图 18.1 先验数据拟合网络（PFN）摊销贝叶斯推断定理与分段常数回归分布输出头</text>
+</svg>

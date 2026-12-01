@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 485" role="img" aria-label="Ch20 去噪分数匹配扩散模型（DDPM / SDE）与最优传输条件流匹配（Flow Matching）">
+<defs>
+<marker id="arrN" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1a2b4c"/></marker>
+<marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#26538d"/></marker>
+<marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#1e6f50"/></marker>
+<marker id="arrO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#c25915"/></marker>
+<marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#6a2c91"/></marker>
+<marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#a82e2e"/></marker>
+<marker id="inhR" markerWidth="8" markerHeight="10" refX="4" refY="5" orient="auto"><line x1="4" y1="1" x2="4" y2="9" stroke="#a82e2e" stroke-width="2.4"/></marker>
+</defs>
+<rect x="0" y="0" width="1040" height="485" rx="12" fill="#ffffff" stroke="#ccd6e4" stroke-width="1.5"/>
+<rect x="0" y="0" width="1040" height="46" rx="12" fill="#1a2b4c"/>
+<rect x="0" y="24" width="1040" height="22" fill="#1a2b4c"/>
+<text x="24" y="29" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#ffffff">Ch20 去噪分数匹配扩散模型（DDPM / SDE）与最优传输条件流匹配（Flow Matching）</text>
+<text x="1018" y="29" text-anchor="end" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#d0ddf0">现代连续空间生成范式</text>
+<rect x="20" y="60" width="515" height="385" rx="8" fill="#f5f8fc" stroke="#c5d3e6" stroke-width="1.3"/>
+<text x="34" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 A：前向高斯加噪破坏结构与反向分数场 ∇_x log p_t(x) 逐步去噪折叠</text>
+<rect x="44" y="118" width="128" height="92" rx="8" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="108.0" y="139.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">真实结构分布 x₀</text>
+<text x="108.0" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">天然蛋白质三维坐标</text>
+<text x="108.0" y="170.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">或全原子配体构象</text>
+<text x="108.0" y="185.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">x₀ ∼ p_data(x)</text>
+<rect x="214" y="118" width="128" height="92" rx="8" fill="#ecf1f8" stroke="#26538d" stroke-width="1.4"/>
+<text x="278.0" y="139.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">中间含噪态 x_t</text>
+<text x="278.0" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">x_t = √ᾱ_t x₀ + √(1−ᾱ_t) ε</text>
+<text x="278.0" y="170.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">结构轮廓部分模糊</text>
+<text x="278.0" y="185.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">t ∈ (0, T)</text>
+<rect x="384" y="118" width="128" height="92" rx="8" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="448.0" y="139.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">各向同性白噪声 x_T</text>
+<text x="448.0" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">x_T ∼ N(0, I)</text>
+<text x="448.0" y="170.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">彻底抹除几何信息</text>
+<text x="448.0" y="185.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">可平凡采样起点</text>
+<path d="M174 148 H212" fill="none" stroke="#a82e2e" stroke-width="2.0" marker-end="url(#arrR)"/>
+<path d="M344 148 H382" fill="none" stroke="#a82e2e" stroke-width="2.0" marker-end="url(#arrR)"/>
+<text x="278" y="106" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10" font-weight="700" fill="#a82e2e">前向扩散过程 q(x_t | x₀)（固定解析高斯核，无学习参数）</text>
+<path d="M382 184 H344" fill="none" stroke="#1e6f50" stroke-width="2.4" marker-end="url(#arrG)"/>
+<path d="M212 184 H174" fill="none" stroke="#1e6f50" stroke-width="2.4" marker-end="url(#arrG)"/>
+<rect x="44" y="246" width="468" height="172" rx="8" fill="#ffffff" stroke="#26538d" stroke-width="1.4"/>
+<text x="278.0" y="267.0" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.8" font-weight="700" fill="#14223d">反向生成 SDE / 概率流 ODE 与去噪神经网络 ε_θ(x_t, t)</text>
+<text x="278.0" y="283.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">核心等价性：得分函数 ∇_{x_t} log p_t(x_t) = − ε_θ(x_t, t) / √(1 − ᾱ_t)</text>
+<text x="278.0" y="298.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">神经网络只需在任意噪声尺度 t 下预测所加高斯噪声 ε（或直接预测干净坐标 x̂₀）</text>
+<text x="278.0" y="313.5" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#36465e">直观物理图像：在对数概率密度景观上沿梯度方向把随机散落的原子云推回低自由能流形</text>
+<rect x="552" y="60" width="468" height="385" rx="8" fill="#f9f7f2" stroke="#dcd2be" stroke-width="1.3"/>
+<text x="566" y="81" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="700" fill="#1a2b4c">面板 B：扩散弯曲随机轨迹 vs 条件流匹配（CFM）直线速度场积分</text>
+<circle cx="608.0" cy="252.0" r="16" fill="#fbeeee" stroke="#a82e2e" stroke-width="1.4"/>
+<text x="608.0" y="255.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">x₁</text>
+<text x="608" y="286" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.6" font-weight="700" fill="#a82e2e">噪声先验 N(0,I)</text>
+<circle cx="945.0" cy="175.0" r="16" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="945.0" y="178.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">x₀</text>
+<circle cx="945.0" cy="330.0" r="16" fill="#e8f5ee" stroke="#1e6f50" stroke-width="1.4"/>
+<text x="945.0" y="333.8" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.5" font-weight="700" fill="#14223d">x₀&#x27;</text>
+<polyline points="624.0,246.0 675.0,195.0 725.0,222.0 780.0,155.0 842.0,192.0 927.0,176.0" fill="none" stroke="#a82e2e" stroke-width="2.2" stroke-dasharray="5,3"/>
+<path d="M624 256 L927 326" fill="none" stroke="#26538d" stroke-width="2.8" marker-end="url(#arrB)"/>
+<text x="780" y="138" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10" font-weight="700" fill="#a82e2e">传统扩散SDE：弯曲轨迹需百步离散积分</text>
+<text x="775" y="318" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10" font-weight="700" fill="#26538d">条件流匹配 x_t = (1−t)x₀ + t x₁：目标速度场恒为直线 (x₁−x₀)</text>
+<text x="786" y="405" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="9.8" font-weight="400" fill="#516075">仅需 10–20 步常微分方程（ODE）欧拉积分即可高保真生成分子构象（FrameFlow / AlphaFold3）</text>
+<text x="520.0" y="473" text-anchor="middle" font-family="system-ui,-apple-system,'Microsoft YaHei','Noto Sans SC',sans-serif" font-size="10.3" fill="#546378">图 20.1 扩散概率模型分数匹配原理与直线最优传输条件流匹配（CFM）加速机制</text>
+</svg>
