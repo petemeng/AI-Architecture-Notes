@@ -55,9 +55,9 @@ L_plmDCA(h, J) = - E_{s ∼ MSA} [ ∑_{i=1}^{L} log P( s_i | s_{-i}; h, J ) ]
 
 在众多蛋白质语言模型（如 ProtBert、ProtT5、ProGen2、Ankh）中，Meta AI 团队研发的 **ESM-2**（Lin et al., *Science*, 2023）凭借严谨的数据去偏采样、从 800 万到 150 亿参数的完整缩放验证以及清晰的注意力几何可解释性，成为当今计算生物学应用最广泛的开源表征基座。
 
-![ESM-2掩码蛋白质语言模型与接触图涌现](../assets/images/textbook/ch14-esm2-mlm-contact-emergence.svg)
+![ESM-2掩码语言建模与三维残基接触图涌现机制](../assets/images/textbook/ch14-esm2-contact-emergence.jpg)
 
-*图 14.1 ESM-2 掩码蛋白质语言模型的共演化注意力内化机制与接触图涌现原理。**读图要点**：① **面板 A** 揭示了从单序列掩码输入到三维结构内化的物理因果链——ESM-2 完全摒弃耗时的多重序列比对（MSA），直接接收部分位点被 `[MASK]` 遮盖的单条多肽序列，经 33–48 层带 RoPE 相对位置编码的多头双向自注意力层迭代后，为了在相隔百余残基处依据负电 `Asp` 准确猜回被遮盖的配对正电 `Arg`，注意力权重被迫对齐真实三维折叠接触对，同步输出逐残基嵌入矩阵 `H^(L)^ ∈ ℝ^L×d^` 与各层注意力张量；② **面板 B** 展示从多头注意力张量经对称化与平均乘积校正（APC）提取 `L × L` 残基接触矩阵 `A~contact~` 的效果——除主对角线骨架相邻信号外，非对角线红色高亮格精准捕获反平行 β-折叠及远端空间接触（`C~β~ < 8 Å`），并双路供给下游 Bingo 架构作为图节点特征 `X` 与拓扑边集 `E`。*
+*图 14.1 ESM-2 单序列掩码语言建模驱动三维残基接触图自发涌现与折叠景观恢复（架构机制示意图）。**读图要点**：① **演化序列 15% 掩码重构**：输入端无需检索或构建多重序列比对（MSA），直接对单条天然蛋白质序列施加 15% 随机掩码（发光残基位点），迫使深层蛋白质语言模型（ESM-2）仅凭跨亿年演化序列上下文恢复被遮蔽氨基酸；② **多头自注意力与 APC 接触图涌现**：为了依据远端配对残基收窄掩码位点预测熵，深层多头自注意力张量经对称化与平均乘积校正（APC）后，在非对角线区域自发浮现出高精度的三维残基对空间接触矩阵（C~β~–C~β~ < 8 Å），并同步支撑单次前向推理下的零样本突变效应对数似然差 `Δ log L`（即 `ΔLLR`）适应度景观评估；③ **三维折叠构象内化**：接触图中的远端强耦合峰直接对应天然三级折叠构象中空间紧邻的侧链相互作用对，为下游 ESMFold 快速全原子折叠与第 17 章 Bingo 蛋白质图构建同时提供节点演化表征与空间拓扑边集。*
 
 ### 14.2.1 UniRef50/90 层次聚类采样：消除测序丰度偏倚
 
@@ -139,6 +139,10 @@ P_contact(i, j) = σ( w_0 + ∑_{l=1}^{N_layer} ∑_{h=1}^{H_q} w_{l,h} F_{ij}^{
 | **重叠 k-mer + Attention** | DNABERT (`k=6`) | `4,096` | `1×`（无压缩） | 中（局部窗口重切） | 需连续跨度掩码折算 | 短启动子（`< 512 bp`）分类与核心基序识别 |
 | **无重叠 k-mer / BPE + Attention** | Nucleotide Transformer, DNABERT-2 | `4,096` | `4×–6×` | **弱**（易触发边界漂移） | **受限**（多碱基捆绑成单词元） | 数千至数万 bp 增强子活性分类、物种宏基因组归类 |
 | **单碱基 + 亚二次 SSM/混合注意力** | HyenaDNA, Evo, Caduceus | **`4` (+控制符)** | **`1×`（算子线性扩展）** | **极强**（逐碱基对齐） | **原生精确**（逐位似然直读） | 100k–1M bp 全基因座剪接预测、eQTL 单点变异打分与合成基因组设计 |
+
+![基因组Transformer长程自注意力与输入梯度锁定远端增强子调控互作](../assets/images/papers/avsec2021-enformer-fig2.png)
+
+*图 14.2 基因组 Transformer 自注意力权重与输入梯度归因精准锁定最远达 100 kb 的远端增强子—启动子调控互作，原图出自 Avsec et al. (2021) Nature Methods Fig. 2（DOI: 10.1038/s41592-021-01252-x，CC BY 4.0）。**读图要点**：① **面板 a（HNRNPA1 基因座 ±50 kb 轨迹对比）**：纯空洞卷积基线 Basenji2 的输入乘梯度归因（`Gradient × input`，橙线）局限于转录起始位点两侧约 15 kb 内迅速衰减，而整合多头自注意力的 Enformer（蓝线）无论在注意力权重还是输入梯度归因上，均能跨越数十 kb 精准点亮经 CRISPRi 湿实验验证的远端活性增强子峰值；② **面板 b（CRISPRi 扰动基准按距离分层评估）**：在 Gasperini et al. 与 Fulco et al. 两组大规模 CRISPRi 增强子敲低数据集上，按增强子—启动子基因组距离（从 0–3 kb 直至 34.5–131 kb，跨度达 100 kb 量级）分层统计召回率 `auPRC`，Enformer 的自注意力与梯度归因在全部远端距离桶中均显著超越纯卷积模型；③ **面板 c–d（染色质拓扑关联结构域 TAD 边界涌现）**：无需输入任何 Hi-C 三维染色质构象监督信号，模型自注意力矩阵在拓扑绝缘子边界（`TAD boundary`）两侧呈现出极显著的跨边界阻断效应（`Across TAD` 注意力显著下降，P = 1 × 10^-60^）与边界锚点富集效应（`Key at TAD boundary`，P = 1 × 10^-133^）。*
 
 ---
 
@@ -278,3 +282,4 @@ Meier 等人（2021，**ESM-1v**）系统对比了多种评分策略，证明统
 7. Dalla-Torre, H., Gonzalez, L., Mendoza-Revilla, J., Lopez Carranza, N., Grzywaczewski, A. H., Oteri, F., Dallago, C., Trop, E., de Almeida, B. P., Sirelkhatim, H., et al. (2024). Nucleotide Transformer: Building and evaluating robust foundation models for human genomics. *Nature Methods*, 21, 281–291. DOI: 10.1038/s41592-024-02523-z.
 8. Nguyen, E., Poli, M., Durrant, M. G., Kang, B., Katrekar, D., Li, D. B., Bartie, L. J., Thomas, A. W., King, S. H., Brixi, G., et al. (2024). Sequence modeling and design from molecular to genome scale with Evo. *Science*, 386(6723), eado9336. DOI: 10.1126/science.ado9336.
 9. Schiff, Y., Kao, C.-H., Gokaslan, A., Dao, T., Gu, A., & Kuleshov, V. (2024). Caduceus: Bi-directional equivariant long-range DNA sequence modeling. *International Conference on Machine Learning (ICML 2024)*. arXiv:2403.03234.
+10. Avsec, Ž., Agarwal, V., Visentin, D., Ledsam, J. R., Grabska-Barwinska, A., Taylor, K. R., Assael, Y., Jumper, J., Kohli, P., & Kelley, D. R. (2021). Effective gene expression prediction from sequence by integrating long-range interactions. *Nature Methods*, 18(10), 1196–1203. DOI: 10.1038/s41592-021-01252-x.

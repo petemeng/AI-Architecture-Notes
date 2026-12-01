@@ -1,15 +1,15 @@
-# 现代AI架构原理：从数理先验、门控序列与图网络到TabPFN及生物基础模型（v1.0）
+# 现代AI架构原理：从数理先验、门控序列与图网络到TabPFN及生物基础模型（v1.1）
 
-面向计算机与数据科学学习者、生命科学研究生及植物免疫、功能基因组与多组学建模科研人员的中文系统教材与架构选型参考书。本书作为[《植物免疫学：从基础概念到机制与证据》](../Plant-Immunity-Notes/README.md)与[《植物分子生物学：从大分子原理到免疫机制解析与分子工程》](../Plant-Molecular-Biology-Notes/README.md)的同级姊妹教材，采用统一的 **8 篇 24 章（`Ch00–Ch23`）** 第一性原理架构，顶部导航栏直达 **AI架构工具箱（`Toolkit` 四部工程选型与排障手册）** 与 **矩阵求导/超参数速查附录**，全部采用原生 MkDocs Material Markdown 语法编写，支持在线检索阅读与单文件离线整书导出。
+面向计算机与数据科学学习者、生命科学研究生及植物免疫、功能基因组与多组学建模科研人员的中文系统教材与架构选型参考书。本书作为[《植物免疫学：从基础概念到机制与证据》](https://petemeng.github.io/Plant-Immunity-Notes/)与[《植物分子生物学：从大分子原理到免疫机制解析与分子工程》](https://petemeng.github.io/Plant-Molecular-Biology-Notes/)的同级姊妹教材，采用统一的 **8 篇 24 章（`Ch00–Ch23`）** 第一性原理架构，顶部导航栏直达 **AI架构工具箱（`Toolkit` 四部工程选型与排障手册）**、**开放许可原图溯源清单**与**矩阵求导/超参数速查附录**。全书内嵌 **61 幅开放获取（CC BY / CC BY-SA / CC0 / Public Domain）学术论文与 Wikimedia Commons 经典原图**及 **16 幅 CNS 期刊综述级架构机制图谱**（支持点击放大灯箱精读），全部采用原生 MkDocs Material Markdown 语法编写，支持在线检索阅读与单文件离线整书导出。
 
-- **在线阅读**：GitHub Pages · 现代AI架构原理（部署后访问 `https://petemeng.github.io/AI-Architecture-Notes/`）
+- **在线阅读**：[https://petemeng.github.io/AI-Architecture-Notes/](https://petemeng.github.io/AI-Architecture-Notes/)
 - **阅读起点**：[前言与全书导览](docs/index.md) · [学习路线与三书联动指南](docs/learning/学习路线与三书联动指南.md) · [张量尺度、算力数量级与归纳偏置直觉](docs/learning/张量尺度算力数量级与归纳偏置直觉.md)
 - **AI架构工具箱（Toolkit）**：[工具箱总览](docs/toolkit/index.md) · [模态、样本规模与归纳偏置选型手册](docs/toolkit/数据类型样本规模与归纳偏置选型决策手册.md) · [损失函数、激活归一化与位置编码速查](docs/toolkit/损失函数激活归一化与位置编码速查手册.md) · [训练崩溃诊断与消融实验速查](docs/toolkit/训练不稳定性诊断梯度流监控与消融实验设计速查.md) · [十项奠基与标杆AI架构原始论文拆解](docs/toolkit/十项奠基与标杆AI架构原始论文逻辑拆解.md)
-- **附录与边界**：[核心术语表](docs/appendix/术语表.md) · [张量记号、矩阵求导恒等式与超参数速查](docs/appendix/张量记号矩阵求导恒等式与超参数量级速查.md) · [版本说明与证据边界](docs/appendix/版本说明与证据边界.md)
+- **附录与边界**：[核心术语表](docs/appendix/术语表.md) · [张量记号、矩阵求导恒等式与超参数速查](docs/appendix/张量记号矩阵求导恒等式与超参数量级速查.md) · [原图来源与开放许可说明](docs/appendix/原图来源与使用说明.md) · [版本说明与证据边界](docs/appendix/版本说明与证据边界.md)
 
 ---
 
-## 全书架构（8 篇 24 章 + AI架构工具箱附册）
+## 全书架构（8 篇 24 章 + AI架构工具箱附册 + 原图溯源附录）
 
 本书从矩阵微积分、贝叶斯后验预测分布与结构因果模型（SCM）出发，完整打通表格梯度提升树（XGBoost/LightGBM/CatBoost）、多层感知机与卷积残差流、循环网络梯度谱与门控循环单元（LSTM/GRU/BiLSTM）、选择性状态空间（Mamba）、**BINGO 高斯过程时序微分方程网络推断**、Transformer 与蛋白质大语言模型（ESM-2）、图谱卷积与图注意力（GCN/GIN/GATv2）、**Bingo（ESM-2 + GAT + 对抗训练）跨物种必需基因零样本预测架构**、**先验数据拟合网络（PFN）与 TabPFN v1/v2 表格基础模型**，直至 AlphaFold3 全原子扩散折叠、博弈论 SHAP / GNNExplainer 可解释归因及科学机器学习同源泄漏防控：
 
@@ -43,10 +43,10 @@ python -X utf8 -m mkdocs serve
 完整四步校验与构建流水线：
 
 ```powershell
-python -X utf8 scripts/render_ai_figures.py
+python -X utf8 scripts/check_paper_figures.py
 python -X utf8 scripts/check_book_integrity.py
 python -X utf8 -m mkdocs build --strict --site-dir build/site
 python -X utf8 scripts/export_book.py
 ```
 
-导出产物为 `build/现代AI架构原理-完整书稿.html`（内嵌全文、深靛石板蓝学术排版样式与全部高清矢量图谱，支持离线章节筛选、折叠自测展开/收起及打印导出 PDF）与 `build/book-validation.json`。
+导出产物为 `build/现代AI架构原理-完整书稿.html`（内嵌全文、深靛石板蓝学术排版样式、61 幅开放获取文献/百科原图与 16 幅 CNS 架构图谱，支持离线章节筛选、灯箱放大看图、折叠自测展开/收起及打印导出 PDF）与 `build/book-validation.json`。

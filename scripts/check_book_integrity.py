@@ -1,19 +1,19 @@
-"""Audit Markdown & SVG quality gates across AI-Architecture-Notes.
+"""Audit Markdown & multi-figure quality gates across AI-Architecture-Notes.
 
 Checks:
 1. Every page in mkdocs.yml exists and meets structural expectations.
-2. No full-width exclamation marks (！) or prohibited colloquialisms.
-3. No unrendered LaTeX $...$ math delimiters outside code spans/fences.
-4. No accidental multi-word ~...~ tilde pairing that corrupts subscripts.
-5. All local Markdown and image links resolve to existing files inside docs/.
-6. All SVG assets are valid XML documents.
+2. Zero custom programmatic .svg files in docs/assets/images/textbook/.
+3. Every numbered chapter (Ch00–Ch23) embeds at least 2 figures (original paper/Wiki or CNS illustration).
+4. No full-width exclamation marks (！) or prohibited colloquialisms.
+5. No unrendered LaTeX $...$ math delimiters outside code spans/fences.
+6. No accidental multi-word ~...~ tilde pairing that corrupts subscripts.
+7. All local Markdown and image links resolve to existing files inside docs/.
 """
 from __future__ import annotations
 from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote, urlsplit
-import xml.etree.ElementTree as ET
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,17 +48,15 @@ def main() -> int:
 
     errors: list[str] = []
     warnings: list[str] = []
+    total_figs = 0
 
-    # 1. Validate SVG XML syntax
-    svg_dir = DOCS / "assets/images/textbook"
-    svg_files = sorted(svg_dir.glob("*.svg")) if svg_dir.exists() else []
-    for svg in svg_files:
-        try:
-            ET.parse(svg)
-        except ET.ParseError as exc:
-            errors.append(f"[Invalid SVG XML] {svg.relative_to(ROOT)}: {exc}")
+    # Ensure no legacy hand-coded SVG files remain in textbook/
+    tb_dir = DOCS / "assets/images/textbook"
+    if tb_dir.exists():
+        legacy_svgs = list(tb_dir.glob("*.svg"))
+        if legacy_svgs:
+            errors.append(f"[Legacy SVG Forbidden in textbook/] {[p.name for p in legacy_svgs]}")
 
-    # 2. Validate every page in mkdocs.yml
     for title, rel_source in pages:
         md_path = DOCS / rel_source
         if not md_path.exists():
@@ -68,24 +66,20 @@ def main() -> int:
         raw = md_path.read_text(encoding="utf-8")
         cleaned = strip_code(raw)
 
-        # Full-width exclamation check
         if "！" in cleaned:
             for idx, line in enumerate(raw.splitlines(), 1):
                 if "！" in strip_code(line):
                     errors.append(f"[Exclamation Mark '！'] {rel_source}:{idx} -> {line.strip()[:80]}")
 
-        # Forbidden colloquial terms
         for term in FORBIDDEN_TERMS:
             if term in cleaned:
                 errors.append(f"[Forbidden Term '{term}'] {rel_source}")
 
-        # Raw $...$ LaTeX check (exclude escaped \$)
         for idx, line in enumerate(cleaned.splitlines(), 1):
             unescaped = re.sub(r"\\\$", "", line)
             if re.search(r"\$[^\$\n]+\$", unescaped) or "$$" in unescaped:
                 errors.append(f"[Raw LaTeX '$' Delimiter] {rel_source}:{idx} -> {line.strip()[:80]}")
 
-            # Accidental long ~...~ subscript check
             no_strike = re.sub(r"~~[^~]+~~", "", unescaped)
             for m in re.finditer(r"(?<!~)~([^~\n]+)~(?!~)", no_strike):
                 sub_body = m.group(1)
@@ -94,7 +88,7 @@ def main() -> int:
                         f"[Accidental Subscript '~...~'] {rel_source}:{idx} -> ~{sub_body[:40]}~"
                     )
 
-        # Link and image resolution check
+        page_figs = 0
         for m in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", cleaned):
             raw_target = m.group(1).strip()
             href = raw_target.split()[0].strip("<>")
@@ -113,8 +107,10 @@ def main() -> int:
                     target_file.relative_to(DOCS.resolve())
                 except ValueError:
                     errors.append(f"[Link Escapes docs/ Directory] {rel_source} -> {href}")
+                if m.group(0).startswith("!["):
+                    page_figs += 1
+                    total_figs += 1
 
-        # Chapter-specific structural checks
         is_chapter = bool(re.match(r"ch\d{2}-", md_path.name))
         if is_chapter:
             if "!!! abstract" not in raw:
@@ -122,8 +118,8 @@ def main() -> int:
             q_count = len(re.findall(r"^\?\?\?\s+question\s+", raw, flags=re.MULTILINE))
             if q_count < 5:
                 errors.append(f"[Insufficient Self-Test Questions ({q_count} < 5)] {rel_source}")
-            if not re.search(r"!\[[^\]]*\]\([^)]+\.svg\)", raw):
-                errors.append(f"[Missing SVG Figure] {rel_source}")
+            if page_figs < 2:
+                errors.append(f"[Insufficient Figures ({page_figs} < 2)] {rel_source}")
             if "|" not in cleaned:
                 errors.append(f"[Missing Markdown Table] {rel_source}")
             if not re.search(r"^##\s+.*参考文献", raw, flags=re.MULTILINE):
@@ -144,7 +140,7 @@ def main() -> int:
         return 1
 
     print(
-        f"Integrity audit PASSED: {len(pages)} nav pages, {len(svg_files)} valid SVG figures, "
+        f"Integrity audit PASSED: {len(pages)} nav pages, {total_figs} embedded figures, "
         f"{len(warnings)} warning(s), 0 errors."
     )
     return 0

@@ -30,6 +30,10 @@ Vaswani 等人（2017）最初为机器翻译设计的原始 Transformer 包含�
 | **生物学标杆架构** | ESM-1b / ESM-2、DNABERT-2、ProtBERT | ProGen2、Evo、HyenaDNA（自回归模式） | ProtT5、ESM-IF1（三维骨架到序列逆折叠） |
 | **核心下游任务场景** | 残基接触预测、突变效应评分、Bingo 节点嵌入提取 | 从头人工蛋白设计、全基因组长片段续写与似然评估 | 骨架条件序列设计、密码子优化、序列到功能文本生成 |
 
+![Vaswani 编码器—解码器完整 Transformer 双塔架构与交叉注意力路由](../assets/images/papers/wiki-transformer-full.png)
+
+*图 13.1 完整编码器—解码器 Transformer 双塔堆叠架构与交叉注意力键值路由。原图出自 Daniel Voigt Godoy (2023) Wikimedia Commons（File:Transformer,_full_architecture.png，CC BY 4.0）。**读图要点**：① **左侧编码器塔（`Source Sequence`，`Nx "Layers"`）**在词嵌入叠加位置编码后，交替执行双向多头自注意力（`Multi-Headed Self-Attention`）与逐位置前馈网络（`Feed-Forward Network`）子层，每子层均配属层归一化（`Norm`）与残差相加（`+`）；② **右侧解码器塔（`Shifted Target Sequence`，`Nx "Layers"`）**底部首先通过掩码多头自注意力（`Masked Multi-Headed Self-Attention`）阻断未来位置泄漏，中部插入多头交叉注意力（`Multi-Headed Cross-Attention`）将编码器顶层输出的键值张量（`K, V`）路由给解码器查询（`Q`），最终经顶部前馈子层、归一化与线性层输出目标序列预测分布（`Predictions`）。*
+
 ### 13.1.2 自回归解码的 KV-Cache 机制与 GQA 显存压缩推导
 
 在纯解码器架构的自回归生成阶段，模型按时间步 `t = 1, 2, ..., L` 逐个吐出新词元。若在生成第 `t + 1` 个词元时将整条前缀 `(x~1~, ..., x~t~)` 重新送入网络，每一层都需重算 `Q~1:t~, K~1:t~, V~1:t~` 的线性投影与下三角注意力，单步浮点运算量为 `O(t d^2^ + t^2^ d)`；累加走完 `L` 步，总生成算力将膨胀至高昂的 `O(L^2^ d^2^ + L^3^ d)`。
@@ -58,6 +62,10 @@ M_KV = 2 × B × L × N_layer × H_kv × d_h × b   (Bytes)
 Z^(l) = H^(l-1) + Attn_GQA_RoPE( RMSNorm_1( H^(l-1) ) )
 H^(l) = Z^(l)   + FFN_SwiGLU(    RMSNorm_2( Z^(l)   ) )
 ```
+
+![Transformer 编码器后置归一化（Norm-Last / Post-LN）与前置归一化（Norm-First / Pre-LN）残差拓扑对比](../assets/images/papers/wiki-norm-first-vs-last.png)
+
+*图 13.2 Transformer 编码器后置归一化（`Norm-Last` / Post-LN）与前置归一化（`Norm-First` / Pre-LN）梯度稳定性结构对比。原图出自 Daniel Voigt Godoy (2023) Wikimedia Commons（File:Transformer_encoder,_with_norm-first_and_norm-last.png，CC BY 4.0）。**读图要点**：① **左图（`Norm-Last` / Post-LN）**沿用 Vaswani 原始设计，将 `Norm` 层置于每个残差加法节点（`+`）之后的主干通路上，反向传播梯度每穿过一层均须乘以归一化雅可比缩放项，深层堆叠时训练初期易发散而依赖学习率预热；② **右图（`Norm-First` / Pre-LN）**将 `Norm` 层移入自注意力与前馈网两个残差旁路的入口处（仅在整座塔最顶端出口补加一层终末 `Norm`），使右侧纵向跳跃主干保持纯粹的恒等加法直通流，保障数十至上百层基础模型的梯度范数稳定。*
 
 其中前馈子层采用 Shazeer（2020）提出的 **SwiGLU 门控线性单元**（不含偏置项 `bias = False`）：
 
@@ -92,10 +100,6 @@ FLOPs_per_token ≈ 6 N_params + 12 N_layer L d = 6 N_params × ( 1 + L / (6 d) 
 
 实验测定三维晶体结构或基因敲除表型的蛋白质在自然界已知序列中占比不足万分之一，而廉价的高通量测序却已积累数以亿计的无标签原始序列。自监督预训练的核心思想，是利用序列内部残基或词元之间的高阶统计互信息构造伪监督任务，迫使神经网络把物理折叠规律、催化活性中心保守性与语法耦合内化到参数张量中。
 
-![Transformer掩码范式、FlashAttention与LoRA微调](../assets/images/textbook/ch13-transformer-flashattention-lora.svg)
-
-*图 13.1 注意力可见性掩码、IO 感知 FlashAttention 分块算子与参数高效微调 LoRA。**读图要点**：① **面板 A** 对比了纯编码器全可见矩阵（蓝格，BERT/ESM-2 用于双向掩码恢复 `p(x~M~ | x~obs~)`）与纯解码器下三角矩阵（红格，GPT 用于因果链式生成 `∏ p(x~t~ | x~<t~)`）；② **面板 B** 展示 GPU 片外大容量慢速显存 HBM 与片上小容量超高速缓存 SRAM 的数据流——FlashAttention 仅在 SRAM 内分块流式计算 `S~ij~` 并递推维护运行最大值 `m(x)` 与配分分母 `ℓ(x)`，绝不向 HBM 写回 `L × L` 注意力矩阵，从而在零精度损失前提下将显存从 `O(L^2^)` 严格压缩至 `O(L)`；③ **面板 C** 展示 LoRA 微调拓扑——冻结预训练主权重 `W~0~` 以免除优化器状态开销，旁路并联低秩矩阵 `A ∈ ℝ^r×d^` 与零初始化矩阵 `B ∈ ℝ^d×r^`（`r ≪ d`），仅更新不足 `1%` 的参数即可在推理时无损合并回主权重。*
-
 ### 13.2.1 掩码语言建模（MLM）伪似然与 80-10-10 防失配策略
 
 给定长度为 `L` 的离散词元序列 `x = (x~1~, x~2~, ..., x~L~)`，纯编码器若不在输入端遮挡目标词元，多层双向自注意力只需沿恒等捷径把输入词元直接搬运至输出层，损失瞬间归零而学不到任何上下文表征。Devlin 等人（2019）借鉴心理语言学完形填空（Cloze Task）提出的**掩码语言建模（Masked Language Modeling, MLM）**，在每次训练迭代中以独立概率 `p~mask~ = 0.15` 随机抽取下标子集 `M ⊂ {1, ..., L}`，将其余未遮盖位点记作观测上下文 `x~obs~ = x~{1..L}\M~`，最大化被遮盖位点的条件对数伪似然（Pseudo-Log-Likelihood）：
@@ -128,6 +132,10 @@ p_θ(x_1, x_2, ..., x_L) = ∏_{t=1}^{L} p_θ( x_t | x_1, ..., x_{t-1} )
 ```
 
 取负对数即得自回归交叉熵损失 `L~CLM~(θ) = - ∑~t=1~^L^ log p~θ~(x~t~ | x~<t~)`。其训练效率远高于直觉：借助下三角因果掩码与**教师强制（Teacher Forcing）**，给定一条长度为 `L` 的真实序列，输入端喂入右移一位的 `([BOS], x~1~, ..., x~L-1~)`，输出端在一次前向矩阵运算中同时评估全部 `100%` 位置对 `(x~1~, x~2~, ..., x~L~)` 的预测损失，监督信号密度是 MLM（每轮仅利用 `15%` 词元计算损失）的 **6.67 倍**。此外，对整条蛋白质或基因组序列积分求和得到的总对数似然 `log p~θ~(x)` 可直接用作无对齐零样本进化适应度（Fitness）打分器，对包含插入与缺失（Indels，序列长度改变导致 MLM 逐位遮盖难以直接对比）的变异体尤为天然。然而，由于蛋白质折叠受 N 端与 C 端双向远程牵制，单向 CLM 在同等参数规模下的结构接触预测精度系统性弱于双向 MLM（有时工程上会在训练语料中随机将序列正反双向拼接 `[N→C]` 与 `[C→N]` 以弥补单向盲区）。
+
+![解码器因果掩码自注意力（Causal Masked Self-Attention）信息流细部图解](../assets/images/papers/wiki-decoder-causal-mask.png)
+
+*图 13.3 解码器自注意力中的上三角 `−∞` 因果掩码与单向条件分解数据流。原图出自 Daniel Voigt Godoy (2023) Wikimedia Commons（File:Decoder_self-attention_with_causal_masking,_detailed_diagram.png，CC BY 4.0）。**读图要点**：① 底部词元输入经线性映射生成各自的查询 `Q`、键 `K` 与值 `V` 分支，在对齐打分阶段（s~1~, s~2~ → `Alignments`）对未来列位置叠加上三角 `−∞` 因果掩码，经 Softmax 指数化后将指向未来时间步的注意力权重强制归零（图中虚线支路被截断屏蔽）；② 由此汇总出的上下文表征（`Context` → `h`）严格保证第 t 步隐状态仅聚合前缀 x~≤t~ 的键值信息，从计算图拓扑上维护自回归条件概率分解 ∏ p(x~t~ | x~<t~) 的因果严密性。*
 
 编码—解码器架构 T5（Raffel et al., 2020）则提出了介于二者之间的**跨度损坏（Span Corruption）**目标：随机遮盖平均长度为 3–5 个词元的连续片段，在编码器输入端用唯一的哨兵符号 `<extra_id_0>`, `<extra_id_1>` 替换整段缺失区域，并令解码器自回归地依次恢复所有被挖空片段的完整序列。在蛋白质工程中，这一范式恰好对应**功能环区修复（Loop Inpainting）**——固定抗体框架区或植物免疫受体保守支架作为编码器双向上下文，自回归生成长度可变的高变抗原结合环（CDR）或效应子识别界面。
 
@@ -276,6 +284,10 @@ h = W x = ( W_0 + ΔW ) x = W_0 x + (α / r) B A x
 ```
 
 其中降维投影矩阵 `A ∈ ℝ^r×d_in^`，升维投影矩阵 `B ∈ ℝ^d_out×r^`，预设低秩瓶颈维度 **`r ≪ min(d~in~, d~out~)`**（生物与语言任务中常取 `r ∈ {4, 8, 16, 32}`），`α` 为固定缩放常数。我们来剖析 LoRA 设计的三处核心数理精妙之处：
+
+![硬件感知 FlashAttention 片上 SRAM 分块流式计算与 LoRA 低秩旁路微调机制](../assets/images/textbook/ch13-flashattention-and-lora.jpg)
+
+*图 13.4 硬件感知 FlashAttention 片上分块与参数高效微调 LoRA 机制对比（架构机制示意图）。**读图要点**：① **左面板（`FlashAttention SRAM Tiling`）**：将片外大容量慢速显存（`GPU HBM`）中的 `Q, K, V` 切分为小数据块流式调入片上超高速缓存（`Fast On-Chip SRAM`），在片上寄存器内利用在线 Softmax 重缩放递推直接算出输出分块并写回 HBM，全程避免在 HBM 中物化庞大的 N × N 注意力矩阵；② **右面板（`LoRA Low-Rank Adapter`）**：彻底锁定预训练主干矩阵 `Frozen Weights`（W~0~，锁形图标）以省去梯度与优化器动量开销，旁路并联沙漏形低秩适配器 `Low-Rank Adapter` 执行低维增量更新 W~0~ + (α / r) B A，并在推理阶段无损线性合并回主权重实现零延迟开销。*
 
 1. **参数量与显存的百倍级压缩**：原矩阵含 `d~in~ d~out~` 个参数，而 LoRA 旁路仅含 `r (d~in~ + d~out~)` 个可训练参数。以 `esm2_t33_650M`（`d~in~ = d~out~ = 1280`）为例，取 `r = 8` 时，单个权重矩阵的可训练参数从 `1,638,400` 骤降至 `8 × 2560 = 20,480`，仅占原矩阵的 **`1.25%`**；若在 `d = 5120` 的 15B 模型上取 `r = 8`，占比更低至 **`0.31%`**。由于 99% 以上的主干参数无需保存梯度与 FP32 动量，优化器状态显存几乎消弭于无形。
 2. **非对称初始化（`A` 高斯随机、`B` 全零）的梯度动力学证明**：为什么 LoRA 强制规定用零均值高斯分布初始化 `A ∼ N(0, σ^2^)`，同时必须将 **`B = 0` 严格初始化为全零矩阵**？

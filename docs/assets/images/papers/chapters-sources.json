@@ -1,0 +1,1228 @@
+{
+  "scope": "61 open-license (CC BY 4.0 / CC BY-SA 4.0 / CC0 / Public Domain) original figures from peer-reviewed papers and Wikimedia Commons.",
+  "verified_date": "2026-12-01",
+  "figures": [
+    {
+      "file": "hollmann2025-tabpfn-fig1.png",
+      "kind": "paper",
+      "title": "Accurate predictions on small data with a tabular foundation model",
+      "authors": "Hollmann N, Müller S, Purucker L, Krishnakumar A, Körfer M, Hoo SB, Schirrmeister RT, Hutter F",
+      "year": 2025,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-024-08328-6",
+      "article_url": "https://doi.org/10.1038/s41586-024-08328-6",
+      "figure": "Figure 1",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-024-08328-6/MediaObjects/41586_2024_8328_Fig1_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "index.md",
+        "part7-先验拟合网络与TabPFN表格基础模型/ch19-TabPFN深度剖析二维交替注意力随机词元与表格基础模型.md"
+      ],
+      "sha256": "36f1874687c1a800f87d9ca58dbcb571623cf4abb641dd9e80cc1f0869c1441e",
+      "bytes": 176696,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "hollmann2025-tabpfn-fig2.png",
+      "kind": "paper",
+      "title": "Accurate predictions on small data with a tabular foundation model",
+      "authors": "Hollmann N, Müller S, Purucker L, et al., Hutter F",
+      "year": 2025,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-024-08328-6",
+      "article_url": "https://doi.org/10.1038/s41586-024-08328-6",
+      "figure": "Figure 2",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-024-08328-6/MediaObjects/41586_2024_8328_Fig2_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part7-先验拟合网络与TabPFN表格基础模型/ch19-TabPFN深度剖析二维交替注意力随机词元与表格基础模型.md",
+        "toolkit/index.md"
+      ],
+      "sha256": "b34546f3fa9c113386b4e5cc5206a4c2e14bf873a2698c73c64354d33e859e60",
+      "bytes": 325523,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "hollmann2025-tabpfn-fig3.png",
+      "kind": "paper",
+      "title": "Accurate predictions on small data with a tabular foundation model",
+      "authors": "Hollmann N, Müller S, Purucker L, et al., Hutter F",
+      "year": 2025,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-024-08328-6",
+      "article_url": "https://doi.org/10.1038/s41586-024-08328-6",
+      "figure": "Figure 3",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-024-08328-6/MediaObjects/41586_2024_8328_Fig3_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part1-数理统计贝叶斯先验与优化底座/ch02-经验风险随机优化动力学正则化与归纳偏置.md"
+      ],
+      "sha256": "deb1e93a50808d5028fedf908792c372b8a8e295861a974b16f57d38487a167c",
+      "bytes": 425620,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "hollmann2025-tabpfn-fig4.png",
+      "kind": "paper",
+      "title": "Accurate predictions on small data with a tabular foundation model",
+      "authors": "Hollmann N, Müller S, Purucker L, et al., Hutter F",
+      "year": 2025,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-024-08328-6",
+      "article_url": "https://doi.org/10.1038/s41586-024-08328-6",
+      "figure": "Figure 4",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-024-08328-6/MediaObjects/41586_2024_8328_Fig4_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part7-先验拟合网络与TabPFN表格基础模型/ch18-先验数据拟合网络摊销贝叶斯上下文学习与分布回归头.md"
+      ],
+      "sha256": "1f9677b96e886e8af6e46f6f80a5f9749ed7e788c162b9b6a8d8a6fed3bd48e6",
+      "bytes": 272483,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "hollmann2025-tabpfn-fig5.png",
+      "kind": "paper",
+      "title": "Accurate predictions on small data with a tabular foundation model",
+      "authors": "Hollmann N, Müller S, Purucker L, et al., Hutter F",
+      "year": 2025,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-024-08328-6",
+      "article_url": "https://doi.org/10.1038/s41586-024-08328-6",
+      "figure": "Figure 5",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-024-08328-6/MediaObjects/41586_2024_8328_Fig5_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part7-先验拟合网络与TabPFN表格基础模型/ch19-TabPFN深度剖析二维交替注意力随机词元与表格基础模型.md"
+      ],
+      "sha256": "afff6de8e6cdf7183534a8a907d292259cc295055c5d651a0a5f2bb6ed303848",
+      "bytes": 198834,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "ma2024-bingo-fig1.jpg",
+      "kind": "paper",
+      "title": "'Bingo'—a large language model- and graph neural network-based workflow for the prediction of essential genes from protein data",
+      "authors": "Ma J, Song J, Young ND, Chang BCH, Korhonen PK, Campos TL, Liu H, Gasser RB",
+      "year": 2024,
+      "journal": "Briefings in Bioinformatics",
+      "doi": "10.1093/bib/bbad472",
+      "article_url": "https://doi.org/10.1093/bib/bbad472",
+      "figure": "Figure 1",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/bf2f/10753293/4e1788de5aa0/bbad472f1.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part6-图神经网络与Bingo跨物种必需基因架构/ch17-Bingo架构全拆解ESM2耦合图注意力对抗训练与零样本迁移.md"
+      ],
+      "sha256": "4a43f9ced1fc7c8e0693bfbcc2cc8d7454cb750a464f5e85d0c2b065b59978f8",
+      "bytes": 44950,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "ma2024-bingo-fig2.jpg",
+      "kind": "paper",
+      "title": "'Bingo'—a large language model- and graph neural network-based workflow for the prediction of essential genes from protein data",
+      "authors": "Ma J, Song J, Young ND, et al., Gasser RB",
+      "year": 2024,
+      "journal": "Briefings in Bioinformatics",
+      "doi": "10.1093/bib/bbad472",
+      "article_url": "https://doi.org/10.1093/bib/bbad472",
+      "figure": "Figure 2",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/bf2f/10753293/7a9197339cff/bbad472f2.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part6-图神经网络与Bingo跨物种必需基因架构/ch17-Bingo架构全拆解ESM2耦合图注意力对抗训练与零样本迁移.md"
+      ],
+      "sha256": "ae7e7bb4ff72010cb8fd95e75cf424871e6e5a39b80f6d8c1835fd8ae081df61",
+      "bytes": 242249,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "ma2024-bingo-fig3.jpg",
+      "kind": "paper",
+      "title": "'Bingo'—a large language model- and graph neural network-based workflow for the prediction of essential genes from protein data",
+      "authors": "Ma J, Song J, Young ND, et al., Gasser RB",
+      "year": 2024,
+      "journal": "Briefings in Bioinformatics",
+      "doi": "10.1093/bib/bbad472",
+      "article_url": "https://doi.org/10.1093/bib/bbad472",
+      "figure": "Figure 3",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/bf2f/10753293/504ff6860659/bbad472f3.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part6-图神经网络与Bingo跨物种必需基因架构/ch17-Bingo架构全拆解ESM2耦合图注意力对抗训练与零样本迁移.md"
+      ],
+      "sha256": "49848b0572046375003766be8976f206d8cab3fdf4407525688bdab3a2d31760",
+      "bytes": 48592,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "ma2024-bingo-fig4.jpg",
+      "kind": "paper",
+      "title": "'Bingo'—a large language model- and graph neural network-based workflow for the prediction of essential genes from protein data",
+      "authors": "Ma J, Song J, Young ND, et al., Gasser RB",
+      "year": 2024,
+      "journal": "Briefings in Bioinformatics",
+      "doi": "10.1093/bib/bbad472",
+      "article_url": "https://doi.org/10.1093/bib/bbad472",
+      "figure": "Figure 4",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/bf2f/10753293/febe7b871c51/bbad472f4.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part6-图神经网络与Bingo跨物种必需基因架构/ch17-Bingo架构全拆解ESM2耦合图注意力对抗训练与零样本迁移.md"
+      ],
+      "sha256": "87a03b897ea7888255e5c269193f8a9d6a08374dd43370c47a43ca5a2056f38c",
+      "bytes": 87799,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "aalto2020-bingo-gpsde-fig1.jpg",
+      "kind": "paper",
+      "title": "Gene regulatory network inference from sparsely sampled noisy data",
+      "authors": "Aalto A, Viitasaari L, Ilmonen P, Mombaerts L, Gonçalves J",
+      "year": 2020,
+      "journal": "Nature Communications",
+      "doi": "10.1038/s41467-020-17217-1",
+      "article_url": "https://doi.org/10.1038/s41467-020-17217-1",
+      "figure": "Figure 1",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/0dca/7359369/59f0d4b89b0d/41467_2020_17217_Fig1_HTML.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part4-门控循环网络状态空间与BINGO时序动力学/ch11-非线性随机微分方程与BINGO高斯过程动力学网络推断.md"
+      ],
+      "sha256": "d5f7672df7b647f370c2c10335c4f9c4203e8e5ed7abb74ccfa6d1a36267168e",
+      "bytes": 90378,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "aalto2020-bingo-gpsde-fig2.jpg",
+      "kind": "paper",
+      "title": "Gene regulatory network inference from sparsely sampled noisy data",
+      "authors": "Aalto A, Viitasaari L, Ilmonen P, Mombaerts L, Gonçalves J",
+      "year": 2020,
+      "journal": "Nature Communications",
+      "doi": "10.1038/s41467-020-17217-1",
+      "article_url": "https://doi.org/10.1038/s41467-020-17217-1",
+      "figure": "Figure 2",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/0dca/7359369/65e527171dc6/41467_2020_17217_Fig2_HTML.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part4-门控循环网络状态空间与BINGO时序动力学/ch11-非线性随机微分方程与BINGO高斯过程动力学网络推断.md"
+      ],
+      "sha256": "8d68ed3150aa4a08e5506e14a36b7751eeb0861b88eefba78810c6660103bdac",
+      "bytes": 30566,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "aalto2020-bingo-gpsde-fig4.jpg",
+      "kind": "paper",
+      "title": "Gene regulatory network inference from sparsely sampled noisy data",
+      "authors": "Aalto A, Viitasaari L, Ilmonen P, Mombaerts L, Gonçalves J",
+      "year": 2020,
+      "journal": "Nature Communications",
+      "doi": "10.1038/s41467-020-17217-1",
+      "article_url": "https://doi.org/10.1038/s41467-020-17217-1",
+      "figure": "Figure 4",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/0dca/7359369/ac9f9907e73d/41467_2020_17217_Fig4_HTML.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part4-门控循环网络状态空间与BINGO时序动力学/ch11-非线性随机微分方程与BINGO高斯过程动力学网络推断.md"
+      ],
+      "sha256": "1bd839f7c41b5fb7278b4f31f81de9ec98dbab8bc41b4ffe7a5a332212ed1967",
+      "bytes": 60299,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "abramson2024-af3-fig1.png",
+      "kind": "paper",
+      "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+      "authors": "Abramson J, Adler J, Dunger J, Evans R, Green T, et al., Jumper JM",
+      "year": 2024,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-024-07487-w",
+      "article_url": "https://doi.org/10.1038/s41586-024-07487-w",
+      "figure": "Figure 1",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-024-07487-w/MediaObjects/41586_2024_7487_Fig1_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part8-几何扩散生成可解释归因与科学评测边界/ch21-三角乘法更新Pairformer与AlphaFold3全原子扩散架构.md"
+      ],
+      "sha256": "78ec22c83d34d49a9f87935a1ca1de663a0eadde246269a47f725a2ec3ee9d59",
+      "bytes": 888640,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "abramson2024-af3-fig5.png",
+      "kind": "paper",
+      "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+      "authors": "Abramson J, Adler J, Dunger J, et al., Jumper JM",
+      "year": 2024,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-024-07487-w",
+      "article_url": "https://doi.org/10.1038/s41586-024-07487-w",
+      "figure": "Figure 5",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-024-07487-w/MediaObjects/41586_2024_7487_Fig5_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part8-几何扩散生成可解释归因与科学评测边界/ch21-三角乘法更新Pairformer与AlphaFold3全原子扩散架构.md"
+      ],
+      "sha256": "9b43227372e213785e14f874d22bc8a32e6dc80d81fd0ed064830ca64e0385d8",
+      "bytes": 1359415,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "jumper2021-af2-fig1.png",
+      "kind": "paper",
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "authors": "Jumper J, Evans R, Pritzel A, Green T, Figurnov M, et al., Hassabis D",
+      "year": 2021,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-021-03819-2",
+      "article_url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "figure": "Figure 1",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-021-03819-2/MediaObjects/41586_2021_3819_Fig1_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part8-几何扩散生成可解释归因与科学评测边界/ch21-三角乘法更新Pairformer与AlphaFold3全原子扩散架构.md"
+      ],
+      "sha256": "d0be56a39abab9fa8b7a9c17f60d9424a5ed3850611bd413ca81b60d4538e7e1",
+      "bytes": 906600,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "jumper2021-af2-fig3.png",
+      "kind": "paper",
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "authors": "Jumper J, Evans R, Pritzel A, et al., Hassabis D",
+      "year": 2021,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-021-03819-2",
+      "article_url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "figure": "Figure 3",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-021-03819-2/MediaObjects/41586_2021_3819_Fig3_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part8-几何扩散生成可解释归因与科学评测边界/ch21-三角乘法更新Pairformer与AlphaFold3全原子扩散架构.md"
+      ],
+      "sha256": "cc3898ec047291dcfeadaea447fdba928d74174f972b6a75074ffcf8c56bd4fc",
+      "bytes": 401491,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "homma2023-afm-plant-fig1.png",
+      "kind": "paper",
+      "title": "AlphaFold-Multimer predicts cross-kingdom interactions at the plant-pathogen interface",
+      "authors": "Homma F, Huang J, van der Hoorn RAL",
+      "year": 2023,
+      "journal": "Nature Communications",
+      "doi": "10.1038/s41467-023-41721-9",
+      "article_url": "https://doi.org/10.1038/s41467-023-41721-9",
+      "figure": "Figure 1",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-023-41721-9/MediaObjects/41467_2023_41721_Fig1_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part8-几何扩散生成可解释归因与科学评测边界/ch21-三角乘法更新Pairformer与AlphaFold3全原子扩散架构.md"
+      ],
+      "sha256": "9e7b41f5a38b78a53b118df6e5b1b3da710c33e836b8d2491cdd0ee0711e8741",
+      "bytes": 898246,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "avsec2021-enformer-fig1.png",
+      "kind": "paper",
+      "title": "Effective gene expression prediction from sequence by integrating long-range interactions",
+      "authors": "Avsec Ž, Agarwal V, Visentin D, Ledsam JR, Grabska-Barwinska A, et al., Kelley DR",
+      "year": 2021,
+      "journal": "Nature Methods",
+      "doi": "10.1038/s41592-021-01252-x",
+      "article_url": "https://doi.org/10.1038/s41592-021-01252-x",
+      "figure": "Figure 1",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41592-021-01252-x/MediaObjects/41592_2021_1252_Fig1_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part3-深度表示模块归一化残差与卷积架构/ch07-卷积神经网络空洞感受野平移等变性与序列基序扫描.md"
+      ],
+      "sha256": "810004ba5a01e7ec18024ce704281a5c9309a824e6d73686c554feba32a7c2ec",
+      "bytes": 539044,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "avsec2021-enformer-fig2.png",
+      "kind": "paper",
+      "title": "Effective gene expression prediction from sequence by integrating long-range interactions",
+      "authors": "Avsec Ž, Agarwal V, Visentin D, et al., Kelley DR",
+      "year": 2021,
+      "journal": "Nature Methods",
+      "doi": "10.1038/s41592-021-01252-x",
+      "article_url": "https://doi.org/10.1038/s41592-021-01252-x",
+      "figure": "Figure 2",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41592-021-01252-x/MediaObjects/41592_2021_1252_Fig2_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part5-注意力机制Transformer与蛋白质语言模型/ch14-蛋白质与基因组语言模型ESM2掩码演化表征与接触涌现.md"
+      ],
+      "sha256": "320f09abad5f8fb46935b17759c634681cafb21627cba018a4a2ae92bda89412",
+      "bytes": 384356,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "teufel2022-signalp6-fig1.png",
+      "kind": "paper",
+      "title": "SignalP 6.0 predicts all five types of signal peptides using protein language models",
+      "authors": "Teufel F, Almagro Armenteros JJ, Johansen AR, Gíslason MH, Pihl SI, Tsirigos KD, Winther O, Brunak S, von Heijne G, Nielsen H",
+      "year": 2022,
+      "journal": "Nature Biotechnology",
+      "doi": "10.1038/s41587-021-01156-3",
+      "article_url": "https://doi.org/10.1038/s41587-021-01156-3",
+      "figure": "Figure 1",
+      "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41587-021-01156-3/MediaObjects/41587_2021_1156_Fig1_HTML.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part4-门控循环网络状态空间与BINGO时序动力学/ch09-恒定误差旋转木马LSTM与GRU门控机制及BiLSTM架构.md"
+      ],
+      "sha256": "689d76c53079a5187dab48b9a59cda85c6029b6d8d9a2c192a59141a35692821",
+      "bytes": 383659,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "schiff2024-mamba-blocks.png",
+      "kind": "paper",
+      "title": "Caduceus: Bi-Directional Equivariant Long-Range DNA Sequence Modeling",
+      "authors": "Schiff Y, Kao CH, Gokaslan A, Dao T, Gu A, Kuleshov V",
+      "year": 2024,
+      "journal": "ICML / arXiv",
+      "doi": "arXiv:2403.03234",
+      "article_url": "https://arxiv.org/abs/2403.03234",
+      "figure": "Figure 1 (Mamba & BiMamba Blocks)",
+      "source_url": "https://arxiv.org/html/2403.03234v2/images/MambaBlocks.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part4-门控循环网络状态空间与BINGO时序动力学/ch10-连续时间隐状态结构化状态空间模型与选择性Mamba架构.md"
+      ],
+      "sha256": "01674c2229698ffcc17030fd1c7404734cfdcf9b4fdfd3d69d07dd821d2b10d2",
+      "bytes": 213936,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "schiff2024-caduceus-arch.png",
+      "kind": "paper",
+      "title": "Caduceus: Bi-Directional Equivariant Long-Range DNA Sequence Modeling",
+      "authors": "Schiff Y, Kao CH, Gokaslan A, Dao T, Gu A, Kuleshov V",
+      "year": 2024,
+      "journal": "ICML / arXiv",
+      "doi": "arXiv:2403.03234",
+      "article_url": "https://arxiv.org/abs/2403.03234",
+      "figure": "Figure 2 (Caduceus Architecture)",
+      "source_url": "https://arxiv.org/html/2403.03234v2/images/Caduceus_v3.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part4-门控循环网络状态空间与BINGO时序动力学/ch10-连续时间隐状态结构化状态空间模型与选择性Mamba架构.md"
+      ],
+      "sha256": "cf9fe4ccedca17b0cdad6be5f672f972d7fdfa226b53a8518859a10f28f06161",
+      "bytes": 231845,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "chari2023-umap-fig1.jpg",
+      "kind": "paper",
+      "title": "The specious art of single-cell genomics",
+      "authors": "Chari T, Pachter L",
+      "year": 2023,
+      "journal": "PLOS Computational Biology",
+      "doi": "10.1371/journal.pcbi.1011288",
+      "article_url": "https://doi.org/10.1371/journal.pcbi.1011288",
+      "figure": "Figure 1",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/72e3/10434946/d9a36c6b5e93/pcbi.1011288.g001.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part2-经典统计建模与表格梯度提升树/ch04-高维线性模型稀疏惩罚回归核支持向量机与降维流形.md"
+      ],
+      "sha256": "022aec38ae34fee154a62cdeebdb05f7831994102b2ac2e97ab24fb135b7a53c",
+      "bytes": 67075,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "teufel2023-graphpart-fig1.jpg",
+      "kind": "paper",
+      "title": "GraphPart: homology partitioning for biological sequence analysis",
+      "authors": "Teufel F, Gíslason MH, Almagro Armenteros JJ, Johansen AR, Winther O, Nielsen H",
+      "year": 2023,
+      "journal": "NAR Genomics and Bioinformatics",
+      "doi": "10.1093/nargab/lqad088",
+      "article_url": "https://doi.org/10.1093/nargab/lqad088",
+      "figure": "Figure 1",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/42a1/10578201/ff920654f7b9/lqad088fig1.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part8-几何扩散生成可解释归因与科学评测边界/ch23-科学机器学习严苛验证同源泄漏防控分布外泛化与保形预测.md"
+      ],
+      "sha256": "1a1e094f577e77bec46dc7f5dc7de8c7a35016f3e2bd64e4262ddb7223e48f01",
+      "bytes": 89010,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "saito2015-pr-roc-fig1.jpg",
+      "kind": "paper",
+      "title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
+      "authors": "Saito T, Rehmsmeier M",
+      "year": 2015,
+      "journal": "PLOS ONE",
+      "doi": "10.1371/journal.pone.0118432",
+      "article_url": "https://doi.org/10.1371/journal.pone.0118432",
+      "figure": "Figure 1",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/79a8/4349800/2a8b3d0ee7a5/pone.0118432.g001.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part8-几何扩散生成可解释归因与科学评测边界/ch23-科学机器学习严苛验证同源泄漏防控分布外泛化与保形预测.md"
+      ],
+      "sha256": "24b34a4691584c092c1e0ccd1ce5e09eaaaaf942ecc00df4cf9f3f5d8c8dd206",
+      "bytes": 106920,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "chicco2020-mcc-fig1.jpg",
+      "kind": "paper",
+      "title": "The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation",
+      "authors": "Chicco D, Jurman G",
+      "year": 2020,
+      "journal": "BMC Genomics",
+      "doi": "10.1186/s12864-019-6413-7",
+      "article_url": "https://doi.org/10.1186/s12864-019-6413-7",
+      "figure": "Figure 1",
+      "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4b83/6941312/daecc96129f8/12864_2019_6413_Fig1_HTML.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part8-几何扩散生成可解释归因与科学评测边界/ch23-科学机器学习严苛验证同源泄漏防控分布外泛化与保形预测.md"
+      ],
+      "sha256": "258940647b2861c93ca238b6fd51103fc8d206bb715ea0cb5d72da8b72c28bf0",
+      "bytes": 41518,
+      "modifications": "none; complete published figure, original downloaded file bytes retained"
+    },
+    {
+      "file": "wiki-svd-geometric.png",
+      "kind": "wikimedia",
+      "title": "File:Singular value decomposition visualisation.svg",
+      "authors": "Cmglee (Wikimedia Commons)",
+      "year": 2018,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Singular_value_decomposition_visualisation.svg",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Singular_value_decomposition_visualisation.svg",
+      "figure": "SVD Geometric Decomposition",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Singular_value_decomposition_visualisation.svg/1280px-Singular_value_decomposition_visualisation.svg.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part1-数理统计贝叶斯先验与优化底座/ch00-线性代数矩阵分解张量微积分与自动微分计算图.md"
+      ],
+      "sha256": "814feded22c8f782ad1c13700ff1294a0f81fdb3cb462df2298d940e76754d04",
+      "bytes": 95969,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-reverse-ad.png",
+      "kind": "wikimedia",
+      "title": "File:ReverseaccumulationAD.png",
+      "authors": "Berland (English Wikipedia)",
+      "year": 2006,
+      "journal": "Wikimedia Commons",
+      "doi": "File:ReverseaccumulationAD.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:ReverseaccumulationAD.png",
+      "figure": "Reverse Accumulation Automatic Differentiation",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/ReverseaccumulationAD.png",
+      "license": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "chapters": [
+        "part1-数理统计贝叶斯先验与优化底座/ch00-线性代数矩阵分解张量微积分与自动微分计算图.md"
+      ],
+      "sha256": "c11de16b5502e06436ba95b7083e48fd12196dff49e1893c211b4f1d95c71327",
+      "bytes": 70733,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-kl-divergence.png",
+      "kind": "wikimedia",
+      "title": "File:Kullback–Leibler distributions example 1.svg",
+      "authors": "K687 ypo (Wikimedia Commons)",
+      "year": 2020,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Kullback-Leibler_distributions_example_1.svg",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Kullback%E2%80%93Leibler_distributions_example_1.svg",
+      "figure": "KL Divergence Relative Entropy",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Kullback%E2%80%93Leibler_distributions_example_1.svg/1280px-Kullback%E2%80%93Leibler_distributions_example_1.svg.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part1-数理统计贝叶斯先验与优化底座/ch01-概率信息论贝叶斯后验预测分布与变分推断基础.md"
+      ],
+      "sha256": "82abcc2cc71b741e5711f05b0a5ad9bbe74a656112ac65740b4bf7cd4d6b73cf",
+      "bytes": 21133,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-bias-variance.png",
+      "kind": "wikimedia",
+      "title": "File:Bias-variance decomposition.png",
+      "authors": "Cosmia Nebula (Wikimedia Commons)",
+      "year": 2023,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Bias-variance_decomposition.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Bias-variance_decomposition.png",
+      "figure": "Bias-Variance Tradeoff Curve",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Bias-variance_decomposition.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part1-数理统计贝叶斯先验与优化底座/ch02-经验风险随机优化动力学正则化与归纳偏置.md"
+      ],
+      "sha256": "78e1dbbf12de00ab21065817a13f39c7190c3f36fe9b6648109d019ea1a7e9ef",
+      "bytes": 144005,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-gp-prior-draws.png",
+      "kind": "wikimedia",
+      "title": "File:Gaussian process draws from prior distribution.png",
+      "authors": "Cdipaolo96 (Wikimedia Commons)",
+      "year": 2017,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Gaussian_process_draws_from_prior_distribution.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Gaussian_process_draws_from_prior_distribution.png",
+      "figure": "GP Function-Space Prior Samples",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Gaussian_process_draws_from_prior_distribution.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part1-数理统计贝叶斯先验与优化底座/ch03-高斯过程核方法结构因果模型与先验数据生成机制.md"
+      ],
+      "sha256": "638b5772d2b563c14b482124662172ceae46b45a4c8b4707363a0ec02e6bdefa",
+      "bytes": 114203,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-gp-posterior.png",
+      "kind": "wikimedia",
+      "title": "File:Gaussian Process Regression.png",
+      "authors": "Cdipaolo96 (Wikimedia Commons)",
+      "year": 2017,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Gaussian_Process_Regression.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Gaussian_Process_Regression.png",
+      "figure": "GP Posterior Mean and Uncertainty Envelope",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Gaussian_Process_Regression.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part1-数理统计贝叶斯先验与优化底座/ch03-高斯过程核方法结构因果模型与先验数据生成机制.md"
+      ],
+      "sha256": "a1e45dd0cb53082b9e1c93d38c1faff6fab6d88db2d45ed1fbc46e30f9501340",
+      "bytes": 99880,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-causal-dcm.png",
+      "kind": "wikimedia",
+      "title": "File:Diagram of Dynamic Causal Modelling.png",
+      "authors": "Friston KJ (PLOS Computational Biology / Wikimedia Commons)",
+      "year": 2009,
+      "journal": "PLOS Computational Biology / Wikimedia Commons",
+      "doi": "File:Diagram_of_Dynamic_Causal_Modelling",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Diagram_of_Dynamic_Causal_Modelling_-_Causal_Modelling_and_Brain_Connectivity_in_Functional_Magnetic_Resonance_Imaging_by_Karl_Friston.png",
+      "figure": "Dynamic Structural Causal Graph",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Diagram_of_Dynamic_Causal_Modelling_-_Causal_Modelling_and_Brain_Connectivity_in_Functional_Magnetic_Resonance_Imaging_by_Karl_Friston.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part1-数理统计贝叶斯先验与优化底座/ch03-高斯过程核方法结构因果模型与先验数据生成机制.md"
+      ],
+      "sha256": "0082d1bfa4fe78da742d32630f7f4e90addc9489c7f1238d471e4791edab7465",
+      "bytes": 105352,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-l1-l2-balls.png",
+      "kind": "wikimedia",
+      "title": "File:L1 and L2 balls.svg",
+      "authors": "Nicoguaro (Wikimedia Commons)",
+      "year": 2017,
+      "journal": "Wikimedia Commons",
+      "doi": "File:L1_and_L2_balls.svg",
+      "article_url": "https://commons.wikimedia.org/wiki/File:L1_and_L2_balls.svg",
+      "figure": "L1 Diamond vs L2 Euclidean Constraint Balls",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/L1_and_L2_balls.svg/1280px-L1_and_L2_balls.svg.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part2-经典统计建模与表格梯度提升树/ch04-高维线性模型稀疏惩罚回归核支持向量机与降维流形.md"
+      ],
+      "sha256": "4273866c4ed90beed3fca3cff7cb7cfacb732f3309a7d3d396009fb5ebfc84be",
+      "bytes": 39707,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-svm-margin.png",
+      "kind": "wikimedia",
+      "title": "File:SVM margin.png",
+      "authors": "Larhmam (Wikimedia Commons)",
+      "year": 2018,
+      "journal": "Wikimedia Commons",
+      "doi": "File:SVM_margin.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:SVM_margin.png",
+      "figure": "Maximum-Margin Hyperplane and Support Vectors",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/SVM_margin.png/1280px-SVM_margin.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part2-经典统计建模与表格梯度提升树/ch04-高维线性模型稀疏惩罚回归核支持向量机与降维流形.md"
+      ],
+      "sha256": "46864019bc9ee5c765c5e73fdd43f7ace5a9a41e8894ea44f85fd167207a331b",
+      "bytes": 170139,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-kernel-trick.png",
+      "kind": "wikimedia",
+      "title": "File:Kernel trick idea.svg",
+      "authors": "Shiyu Ji (Wikimedia Commons)",
+      "year": 2019,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Kernel_trick_idea.svg",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Kernel_trick_idea.svg",
+      "figure": "Nonlinear Feature Mapping via Kernel Trick",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Kernel_trick_idea.svg/1280px-Kernel_trick_idea.svg.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part2-经典统计建模与表格梯度提升树/ch04-高维线性模型稀疏惩罚回归核支持向量机与降维流形.md"
+      ],
+      "sha256": "4ac59b6a349eb46278ce12a51ae01db15eb1f917795653206752f88729248bce",
+      "bytes": 109144,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-cart-decision-tree.png",
+      "kind": "wikimedia",
+      "title": "File:Cart tree kyphosis.png",
+      "authors": "Stephen Milborrow (Wikimedia Commons)",
+      "year": 2017,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Cart_tree_kyphosis.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Cart_tree_kyphosis.png",
+      "figure": "CART Binary Recursive Partitioning Tree",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Cart_tree_kyphosis.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part2-经典统计建模与表格梯度提升树/ch05-决策树分裂准则随机森林与梯度提升树架构.md"
+      ],
+      "sha256": "d78dbd17df9ff05190d5322a2be325f301b50455823d760c6b6a5b5b04d6019b",
+      "bytes": 14776,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-random-forest-bagging.png",
+      "kind": "wikimedia",
+      "title": "File:Random Forest Bagging Illustration.png",
+      "authors": "Harry585 (Wikimedia Commons)",
+      "year": 2021,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Random_Forest_Bagging_Illustration.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Random_Forest_Bagging_Illustration.png",
+      "figure": "Random Forest Bootstrap Aggregation",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Random_Forest_Bagging_Illustration.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part2-经典统计建模与表格梯度提升树/ch05-决策树分裂准则随机森林与梯度提升树架构.md"
+      ],
+      "sha256": "198b7900293cdab73fccb5da153d2bbc572d3c72bb60891f6c6cd4881dca57e2",
+      "bytes": 113720,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-mlp-training-loop.png",
+      "kind": "wikimedia",
+      "title": "File:MLP-training-loop.svg",
+      "authors": "Alexis0Olson (Wikimedia Commons)",
+      "year": 2023,
+      "journal": "Wikimedia Commons",
+      "doi": "File:MLP-training-loop.svg",
+      "article_url": "https://commons.wikimedia.org/wiki/File:MLP-training-loop.svg",
+      "figure": "MLP Forward and Backward Training Loop",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/MLP-training-loop.svg/1280px-MLP-training-loop.svg.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part3-深度表示模块归一化残差与卷积架构/ch06-多层感知机数值特征编码归一化层与残差流.md"
+      ],
+      "sha256": "2b432120f5134ca04eafd8ae254637228b64aecbe6f59412536168b3bb4cc8e6",
+      "bytes": 35930,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-relu-gelu.png",
+      "kind": "wikimedia",
+      "title": "File:ReLU and GELU.svg",
+      "authors": "Ringdongdang (Wikimedia Commons)",
+      "year": 2021,
+      "journal": "Wikimedia Commons",
+      "doi": "File:ReLU_and_GELU.svg",
+      "article_url": "https://commons.wikimedia.org/wiki/File:ReLU_and_GELU.svg",
+      "figure": "ReLU vs Smooth GELU Activation Curves",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/ReLU_and_GELU.svg/1280px-ReLU_and_GELU.svg.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part3-深度表示模块归一化残差与卷积架构/ch06-多层感知机数值特征编码归一化层与残差流.md"
+      ],
+      "sha256": "3c38635bd4b6fcc84cd5225face00c148e0da1a925ea3f24473b3086ffe74262",
+      "bytes": 74707,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-resblock-variants.png",
+      "kind": "wikimedia",
+      "title": "File:ResBlockVariants-stream.svg",
+      "authors": "Cosmia Nebula (Wikimedia Commons)",
+      "year": 2023,
+      "journal": "Wikimedia Commons",
+      "doi": "File:ResBlockVariants-stream.svg",
+      "article_url": "https://commons.wikimedia.org/wiki/File:ResBlockVariants-stream.svg",
+      "figure": "Residual Block Normalization Placement Variants",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/ResBlockVariants-stream.svg/1280px-ResBlockVariants-stream.svg.png",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "chapters": [
+        "part3-深度表示模块归一化残差与卷积架构/ch06-多层感知机数值特征编码归一化层与残差流.md"
+      ],
+      "sha256": "0a23eed1fe0ae328ae78e10b8b0294429b5005ba3d0b26a2c1d30e6f0406f962",
+      "bytes": 50242,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-1d-cnn-example.png",
+      "kind": "wikimedia",
+      "title": "File:1D Convolutional Neural Network feed forward example.png",
+      "authors": "Vicente Oyanedel M. (Wikimedia Commons)",
+      "year": 2019,
+      "journal": "Wikimedia Commons",
+      "doi": "File:1D_Convolutional_Neural_Network_feed_forward_example.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:1D_Convolutional_Neural_Network_feed_forward_example.png",
+      "figure": "1D Convolution Sliding Receptive Field",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/1D_Convolutional_Neural_Network_feed_forward_example.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part3-深度表示模块归一化残差与卷积架构/ch07-卷积神经网络空洞感受野平移等变性与序列基序扫描.md"
+      ],
+      "sha256": "c681e38b9becfb10bb13c49f6737919b0cd0adf5faf865351697ad7bb06b8d03",
+      "bytes": 31482,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-cnn-worked-example.png",
+      "kind": "wikimedia",
+      "title": "File:Convolutional neural network, convolution worked example.png",
+      "authors": "Daniel Voigt Godoy (Wikimedia Commons)",
+      "year": 2023,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Convolutional_neural_network,_convolution_worked_example.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Convolutional_neural_network,_convolution_worked_example.png",
+      "figure": "Discrete Convolution Cross-Correlation Worked Example",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Convolutional_neural_network%2C_convolution_worked_example.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part3-深度表示模块归一化残差与卷积架构/ch07-卷积神经网络空洞感受野平移等变性与序列基序扫描.md"
+      ],
+      "sha256": "772620e38f5462452eff317ccdbe29b3a34377c52968229eeafa278defdb474d",
+      "bytes": 260486,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-rnn-unfold.png",
+      "kind": "wikimedia",
+      "title": "File:Recurrent neural network unfold.svg",
+      "authors": "François Deloche (Wikimedia Commons)",
+      "year": 2017,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Recurrent_neural_network_unfold.svg",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Recurrent_neural_network_unfold.svg",
+      "figure": "Unfolding Recurrent Neural Network Across Time Steps",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Recurrent_neural_network_unfold.svg/1280px-Recurrent_neural_network_unfold.svg.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part4-门控循环网络状态空间与BINGO时序动力学/ch08-序列状态递推随时间反向传播与梯度消失爆炸谱分析.md"
+      ],
+      "sha256": "cffdfaf82a0861df3498c1a1f85628026a84cdbf00a868b7ec72689846679326",
+      "bytes": 47657,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-lstm-1997-cec.png",
+      "kind": "wikimedia",
+      "title": "File:Long Short-Term Memory cell, 1997 version.png",
+      "authors": "Cosmia Nebula (after Hochreiter & Schmidhuber 1997)",
+      "year": 2023,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Long_Short-Term_Memory_cell,_1997_version.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Long_Short-Term_Memory_cell,_1997_version.png",
+      "figure": "1997 Original LSTM Constant Error Carousel Cell",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Long_Short-Term_Memory_cell%2C_1997_version.png/1280px-Long_Short-Term_Memory_cell%2C_1997_version.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part4-门控循环网络状态空间与BINGO时序动力学/ch09-恒定误差旋转木马LSTM与GRU门控机制及BiLSTM架构.md"
+      ],
+      "sha256": "afc53b7c99e8454eb7cec42495a041393e9b5f92804320e19062e8cd19199aa6",
+      "bytes": 50100,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-lstm-modern-cell.png",
+      "kind": "wikimedia",
+      "title": "File:Long Short-Term Memory.svg",
+      "authors": "François Deloche (Wikimedia Commons)",
+      "year": 2017,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Long_Short-Term_Memory.svg",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Long_Short-Term_Memory.svg",
+      "figure": "Modern Standard LSTM Cell with Forget, Input and Output Gates",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Long_Short-Term_Memory.svg/1280px-Long_Short-Term_Memory.svg.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part4-门控循环网络状态空间与BINGO时序动力学/ch09-恒定误差旋转木马LSTM与GRU门控机制及BiLSTM架构.md"
+      ],
+      "sha256": "b515d92bfbd12eff41ba7b099ed6962a64e30fdc75c82135cc4ddd0b388ec3f0",
+      "bytes": 86336,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-gru-full-cell.png",
+      "kind": "wikimedia",
+      "title": "File:Gated Recurrent Unit 3.svg",
+      "authors": "Zhang A, Lipton ZC, Li M, Smola AJ (Dive into Deep Learning / Wikimedia Commons)",
+      "year": 2021,
+      "journal": "Dive into Deep Learning / Wikimedia Commons",
+      "doi": "File:Gated_Recurrent_Unit_3.svg",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Gated_Recurrent_Unit_3.svg",
+      "figure": "Gated Recurrent Unit (GRU) Reset and Update Gate Circuit",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gated_Recurrent_Unit_3.svg/1280px-Gated_Recurrent_Unit_3.svg.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part4-门控循环网络状态空间与BINGO时序动力学/ch09-恒定误差旋转木马LSTM与GRU门控机制及BiLSTM架构.md"
+      ],
+      "sha256": "211244a8b5a4651ed2540f92a1f452ad8e0425fb4c1d3eaabf375c61ea1efeee",
+      "bytes": 64925,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-unidir-vs-bidir-rnn.png",
+      "kind": "wikimedia",
+      "title": "File:Structural diagrams of unidirectional and bidirectional recurrent neural networks.png",
+      "authors": "Incfk8 (Wikimedia Commons)",
+      "year": 2022,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Structural_diagrams_of_unidirectional_and_bidirectional_recurrent_neural_networks.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Structural_diagrams_of_unidirectional_and_bidirectional_recurrent_neural_networks.png",
+      "figure": "Unidirectional vs Bidirectional Recurrent Architecture",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Structural_diagrams_of_unidirectional_and_bidirectional_recurrent_neural_networks.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part4-门控循环网络状态空间与BINGO时序动力学/ch09-恒定误差旋转木马LSTM与GRU门控机制及BiLSTM架构.md"
+      ],
+      "sha256": "79acb6f7d8738d154aec1d7a12ad2035dc5f57ef7aba5376ef30f93d067b6a23",
+      "bytes": 212503,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-cnn-rnn-selfattn-compare.png",
+      "kind": "wikimedia",
+      "title": "File:Self-attention in CNN, RNN, and self-attention.svg",
+      "authors": "Zhang A, Lipton ZC, Li M, Smola AJ (Dive into Deep Learning / Wikimedia Commons)",
+      "year": 2021,
+      "journal": "Dive into Deep Learning / Wikimedia Commons",
+      "doi": "File:Self-attention_in_CNN,_RNN,_and_self-attention.svg",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Self-attention_in_CNN,_RNN,_and_self-attention.svg",
+      "figure": "Sequence Operator Path Length: CNN vs RNN vs Self-Attention",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Self-attention_in_CNN%2C_RNN%2C_and_self-attention.svg/1280px-Self-attention_in_CNN%2C_RNN%2C_and_self-attention.svg.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "learning/张量尺度算力数量级与归纳偏置直觉.md"
+      ],
+      "sha256": "2e5f7d582b998db84df2fd82bff95c62faca87922d9dfc9006195fecd5d6f582",
+      "bytes": 137456,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-multihead-attention.png",
+      "kind": "wikimedia",
+      "title": "File:Transformer architecture - Multiheaded Attention module.png",
+      "authors": "Cosmia Nebula (Wikimedia Commons)",
+      "year": 2023,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Transformer_architecture_-_Multiheaded_Attention_module.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Transformer_architecture_-_Multiheaded_Attention_module.png",
+      "figure": "Scaled Dot-Product and Multi-Head Attention Module",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Transformer_architecture_-_Multiheaded_Attention_module.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part5-注意力机制Transformer与蛋白质语言模型/ch12-缩放点积注意力多头子空间位置编码与集合置换不变性.md"
+      ],
+      "sha256": "16840aa1e8f1c948762ca1308dfc833fb2e004f6b9f45cd65a357f55f7930b58",
+      "bytes": 91191,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-positional-encoding.png",
+      "kind": "wikimedia",
+      "title": "File:Absolute positional encoding.png",
+      "authors": "Nils Blümer (Wikimedia Commons)",
+      "year": 2024,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Absolute_positional_encoding.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Absolute_positional_encoding.png",
+      "figure": "Sinusoidal Multi-Frequency Positional Encoding Heatmap",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Absolute_positional_encoding.png/1280px-Absolute_positional_encoding.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part5-注意力机制Transformer与蛋白质语言模型/ch12-缩放点积注意力多头子空间位置编码与集合置换不变性.md"
+      ],
+      "sha256": "98a50cb761f593af4a2c24abd20d3d40001fb6465fd2d532f2ec32dfe5c6d24d",
+      "bytes": 702392,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-transformer-full.png",
+      "kind": "wikimedia",
+      "title": "File:Transformer, full architecture.png",
+      "authors": "Daniel Voigt Godoy (Wikimedia Commons)",
+      "year": 2023,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Transformer,_full_architecture.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png",
+      "figure": "Complete Encoder-Decoder Transformer Architecture",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Transformer%2C_full_architecture.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part5-注意力机制Transformer与蛋白质语言模型/ch13-Transformer编解码器预训练范式硬件感知注意力与微调.md"
+      ],
+      "sha256": "341ae8bbcc503f6cad3369a9ee49c249b09232bcdb7165a49ca4618ee2975a8e",
+      "bytes": 55967,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-decoder-causal-mask.png",
+      "kind": "wikimedia",
+      "title": "File:Decoder self-attention with causal masking, detailed diagram.png",
+      "authors": "Daniel Voigt Godoy (Wikimedia Commons)",
+      "year": 2023,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Decoder_self-attention_with_causal_masking,_detailed_diagram.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Decoder_self-attention_with_causal_masking,_detailed_diagram.png",
+      "figure": "Decoder Causal Self-Attention Masking Matrix",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Decoder_self-attention_with_causal_masking%2C_detailed_diagram.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part5-注意力机制Transformer与蛋白质语言模型/ch13-Transformer编解码器预训练范式硬件感知注意力与微调.md"
+      ],
+      "sha256": "8774ac0e35806218e665d433fcf82a5c0dcf69ade2c52ed6f656e2c57d42600d",
+      "bytes": 40654,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-norm-first-vs-last.png",
+      "kind": "wikimedia",
+      "title": "File:Transformer encoder, with norm-first and norm-last.png",
+      "authors": "Daniel Voigt Godoy (Wikimedia Commons)",
+      "year": 2023,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Transformer_encoder,_with_norm-first_and_norm-last.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Transformer_encoder,_with_norm-first_and_norm-last.png",
+      "figure": "Pre-LN (Norm-First) vs Post-LN (Norm-Last) Transformer Block",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Transformer_encoder%2C_with_norm-first_and_norm-last.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part5-注意力机制Transformer与蛋白质语言模型/ch13-Transformer编解码器预训练范式硬件感知注意力与微调.md"
+      ],
+      "sha256": "4d6b0ec271efebe596694920bf7ac72a87926bfe442bc932def67fc3ba322f8f",
+      "bytes": 57461,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-gnn-building-blocks.png",
+      "kind": "wikimedia",
+      "title": "File:GNN building blocks.png",
+      "authors": "NickDiCicco (Wikimedia Commons)",
+      "year": 2021,
+      "journal": "Wikimedia Commons",
+      "doi": "File:GNN_building_blocks.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:GNN_building_blocks.png",
+      "figure": "Graph Neural Network Aggregation and Readout Building Blocks",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/GNN_building_blocks.png/1280px-GNN_building_blocks.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part6-图神经网络与Bingo跨物种必需基因架构/ch15-图拉普拉斯谱理论图卷积网络同构表达力与过平滑瓶颈.md"
+      ],
+      "sha256": "c55d88cb5a6468ce8b24ea70641481788d4a72d7fe25f5a4d6eeebcb922e3d4b",
+      "bytes": 80889,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-gnn-wl-limits.png",
+      "kind": "wikimedia",
+      "title": "File:GNN representational limits.png",
+      "authors": "NickDiCicco (Wikimedia Commons)",
+      "year": 2021,
+      "journal": "Wikimedia Commons",
+      "doi": "File:GNN_representational_limits.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:GNN_representational_limits.png",
+      "figure": "1-WL Graph Isomorphism Expressiveness Limits of Message Passing",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/GNN_representational_limits.png/1280px-GNN_representational_limits.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part6-图神经网络与Bingo跨物种必需基因架构/ch15-图拉普拉斯谱理论图卷积网络同构表达力与过平滑瓶颈.md"
+      ],
+      "sha256": "af7ff66bd13708c9d31cc63807e1dc4a0ba764fd7674abc608e41d0a650e7805",
+      "bytes": 186222,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-mpnn-framework.png",
+      "kind": "wikimedia",
+      "title": "File:Message Passing Neural Network.png",
+      "authors": "NickDiCicco (Wikimedia Commons)",
+      "year": 2021,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Message_Passing_Neural_Network.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Message_Passing_Neural_Network.png",
+      "figure": "Message Passing Neural Network Iterative Update Diagram",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Message_Passing_Neural_Network.png/1280px-Message_Passing_Neural_Network.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part6-图神经网络与Bingo跨物种必需基因架构/ch16-图注意力网络消息传递框架与三维几何等变图网络.md"
+      ],
+      "sha256": "71ef11178777d0fa0ea55023cedbb68990dceaff875bcf916d8bbf92c9882d89",
+      "bytes": 226960,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-vae-reparam-trick.png",
+      "kind": "wikimedia",
+      "title": "File:Reparameterization Trick.png",
+      "authors": "EugenioTL (Wikimedia Commons)",
+      "year": 2020,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Reparameterization_Trick.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Reparameterization_Trick.png",
+      "figure": "VAE Stochastic Node vs Differentiable Reparameterization Trick",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Reparameterization_Trick.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part8-几何扩散生成可解释归因与科学评测边界/ch20-变分自编码器分数匹配扩散模型与条件流匹配.md"
+      ],
+      "sha256": "b0b33cf6fa38d962d38734d0d4701c49d5f2cb3c093d123444ea367613b10fec",
+      "bytes": 70873,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-diffusion-architecture.png",
+      "kind": "wikimedia",
+      "title": "File:Diffusion Architecture.png",
+      "authors": "Rombach R, Blattmann A, Lorenz D, Esser P, Ommer B (Wikimedia Commons)",
+      "year": 2022,
+      "journal": "CVPR / Wikimedia Commons",
+      "doi": "File:Diffusion_Architecture.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Diffusion_Architecture.png",
+      "figure": "Latent Score-Based Denoising Diffusion Conditioning Architecture",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Diffusion_Architecture.png/1280px-Diffusion_Architecture.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "chapters": [
+        "part8-几何扩散生成可解释归因与科学评测边界/ch20-变分自编码器分数匹配扩散模型与条件流匹配.md"
+      ],
+      "sha256": "ba03abefa748184bb0e4038fb53f792ed4a7d5cb289bca0a7bc5fc618ea01826",
+      "bytes": 246515,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-rectified-flow.png",
+      "kind": "wikimedia",
+      "title": "File:Rectified Flow.png",
+      "authors": "DarkMoonDragon (Wikimedia Commons)",
+      "year": 2024,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Rectified_Flow.png",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Rectified_Flow.png",
+      "figure": "Rectified Flow Straight-Line Transport Trajectory",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Rectified_Flow.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part8-几何扩散生成可解释归因与科学评测边界/ch20-变分自编码器分数匹配扩散模型与条件流匹配.md"
+      ],
+      "sha256": "f560d65bdc4001d2b7ed73a6033073b868be1aa252b9d12944ebd3075a8865d4",
+      "bytes": 652910,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    },
+    {
+      "file": "wiki-shapley-synergy.png",
+      "kind": "wikimedia",
+      "title": "File:Shapley Value Synergy Division Venn Diagram.jpg",
+      "authors": "Carson L (Wikimedia Commons)",
+      "year": 2020,
+      "journal": "Wikimedia Commons",
+      "doi": "File:Shapley_Value_Synergy_Division_Venn_Diagram.jpg",
+      "article_url": "https://commons.wikimedia.org/wiki/File:Shapley_Value_Synergy_Division_Venn_Diagram.jpg",
+      "figure": "Shapley Coalition Marginal Contribution & Synergy Division",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Shapley_Value_Synergy_Division_Venn_Diagram.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapters": [
+        "part8-几何扩散生成可解释归因与科学评测边界/ch22-可解释人工智能博弈论SHAP积分梯度与GNNExplainer.md"
+      ],
+      "sha256": "03e02ea3297ecf68f51aded81a25feb19589a93d74a43ec6fd42372b6ea7c70b",
+      "bytes": 40667,
+      "modifications": "none; official Wikimedia Commons original or official Wikimedia PNG rendering retained unaltered"
+    }
+  ]
+}

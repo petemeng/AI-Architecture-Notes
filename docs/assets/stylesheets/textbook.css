@@ -190,16 +190,18 @@
   border-radius: 6px;
 }
 
-.md-typeset img[src$=".svg"] {
+.md-typeset img[src*="assets/images/"],
+.md-typeset img.paper-figure {
   display: block;
-  margin: 1.2rem auto 0.5rem;
-  padding: 0.75rem;
+  max-height: 640px;
+  width: auto;
+  margin: 0.4rem auto;
+  padding: 0.5rem;
   background: #ffffff;
-  border: 1px solid var(--book-border);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
-[data-md-color-scheme="slate"] .md-typeset img[src$=".svg"] {
+[data-md-color-scheme="slate"] .md-typeset .paper-figure-open {
   background: #f7f9fc;
   border-color: #36455c;
 }

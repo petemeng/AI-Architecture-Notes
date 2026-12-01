@@ -1,5 +1,5 @@
 site_name: 现代AI架构原理
-site_description: 从数理先验、门控序列与图网络到TabPFN及生物基础模型——面向科学研究与复杂结构数据的现代人工智能架构系统教材（v1.0）
+site_description: 从数理先验、门控序列与图网络到TabPFN及生物基础模型——面向科学研究与复杂结构数据的现代人工智能架构系统教材（v1.1）
 site_author: Peter
 site_url: https://petemeng.github.io/AI-Architecture-Notes/
 repo_url: https://github.com/petemeng/AI-Architecture-Notes
@@ -59,7 +59,7 @@ extra_javascript:
   - assets/javascripts/paper-figures.js
 
 extra:
-  book_revision: '2026 年 12 月 1 日（v1.0）'
+  book_revision: '2026 年 12 月 1 日（v1.1 原图与CNS图谱增强版）'
 
 nav:
   - 导学与总览:
@@ -112,4 +112,5 @@ nav:
       - 现代AI架构与统计学习核心术语表: appendix/术语表.md
       - 张量记号、矩阵求导恒等式与超参量级速查: appendix/张量记号矩阵求导恒等式与超参数量级速查.md
       - 推荐阅读、经典教材、开源框架与基准集指引: appendix/推荐阅读经典教材开源框架与基准数据集指引.md
+      - 原图来源与开放许可说明: appendix/原图来源与使用说明.md
       - 版本说明与证据边界: appendix/版本说明与证据边界.md
